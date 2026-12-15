@@ -1,0 +1,694 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>通信实验室 · LLM Comm Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e15;color:#eef2fa;font:14px/1.6 system-ui,"PingFang SC",sans-serif;--mint:#64ecc6;--line:#272e3c;--mut:#96a2b6;--panel:#121722;color-scheme:dark}
+header,.row,button,nav a{display:flex;align-items:center;gap:10px}header{height:68px;padding:0 2.2%;border-bottom:1px solid var(--line);background:#10141e}strong{font-size:18px;letter-spacing:.5px}small,.mut,footer{color:var(--mut);font-size:13px}.end{margin-left:auto}button,select{font:inherit;color:inherit;background:#191f2b;border:1px solid #303849;border-radius:8px;padding:7px 12px;cursor:pointer;justify-content:center}button:hover,select:hover,nav a:hover{background:#212b39}button:disabled{opacity:.35;cursor:default}svg{display:block}a{color:var(--mint);text-decoration:none}header small{border-left:1px solid #394152;padding-left:16px;margin-left:8px;letter-spacing:1px}
+.wrap{display:grid;grid-template-columns:222px minmax(0,1fr);max-width:1650px;margin:auto}nav{border-right:1px solid var(--line);padding:6px 14px 40px}nav a{padding:10px 12px;color:#bec8da;border-radius:8px;font-weight:500;margin:3px 0}nav a.active,.sel{background:#14332f;color:var(--mint)}nav a.active:after{content:"";margin-left:auto;border-radius:50%;background:var(--mint);width:6px;height:6px}nav label{display:block;color:#8591a7;font-size:12px;letter-spacing:1.8px;margin:24px 12px 10px}
+main{padding:26px clamp(16px,2.6vw,46px);min-width:0}h1,h2,p,h3{margin:0}h1{font-size:32px;letter-spacing:-1px;line-height:1.4}h1 span{font-size:19px;color:#a5b1c5;font-weight:500;letter-spacing:0;margin-left:13px}h2{font-size:16px;font-weight:600}p{color:#b5bfd1;line-height:1.8}#desc{margin:6px 0 22px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px}
+article{border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden;min-width:0}.stage{display:flex;flex-direction:column;background:radial-gradient(ellipse,#16203266,transparent 68%),radial-gradient(#273041 0.85px,transparent 1px) 0 0/17px 17px,#101520}.bar{padding:16px 19px}.bar select{font-size:13px}.dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 10px #64ecc678}#scene{width:100%;flex:1;min-height:0;display:grid;place-items:center}#scene svg{width:100%;max-height:480px}.player{background:#151b27;border-top:1px solid var(--line);padding:16px 20px;gap:9px}.player button{padding:8px;background:none;border:0}.player button:hover{background:#283344}#play{background:var(--mint);color:#081b19;border-radius:50%;padding:11px}.player select{font-size:13px;padding:5px}.player input{width:50px;flex:1}input{accent-color:var(--mint);cursor:pointer;min-width:0}aside article{height:100%}.pad{padding:20px}.tag{font:600 12px ui-monospace,monospace;color:var(--mint);letter-spacing:1px}h3{font-size:18px;margin:9px 0 6px}.rule{border-top:1px solid var(--line);margin-top:18px;padding-top:17px}.matrix{display:grid;gap:6px;margin:14px 0}.mem{display:flex;align-items:center;gap:4px;font:12px monospace}.mem b{width:47px;color:#b6c2d4}.cell{height:30px;flex:1;text-align:center;background:#1c2331;border:1px dashed #354053;border-radius:5px;line-height:28px;min-width:17px}.fill{color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 42%,transparent);font-weight:bold}.new{box-shadow:inset 0 0 0 1px var(--c)}.plain{background:none;border:0;color:var(--mint);padding:2px;font-size:13px}.mono{font:13px ui-monospace,monospace}
+#compare{margin-top:18px}.options{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.options button{font-size:13px}.sel{border-color:#397e70}.cost{display:grid;grid-template-columns:1fr 1fr;gap:24px}.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric b{font-size:22px;display:block}.line{height:19px;border-radius:4px;margin:7px 0 10px;display:flex;overflow:hidden}.line i{background:#8e9dff;border-right:1px solid #101520}.line i.net{background:var(--mint)}footer{margin:22px 0}footer a{margin-right:14px}#mobile{display:none}.wraprow{flex-wrap:wrap}#hint{font-size:13px}.switch{padding:3px;border-radius:9px;border:1px solid var(--line);background:#121722}.switch button{border:0;padding:4px 12px;background:none;color:#a3aec1}.switch .sel{background:#263243;color:white}#events{max-height:180px;overflow:auto;font:13px/2 monospace}dialog{color:inherit;max-width:min(520px,92vw);background:#161d2a;border:1px solid #374155;border-radius:15px;padding:24px}dialog::backdrop{background:#050910bb}dialog p{margin:14px 0}
+@media(max-width:1130px){.wrap{grid-template-columns:190px minmax(0,1fr)}nav{padding-inline:7px}.grid{grid-template-columns:minmax(0,1fr) 268px}.pad{padding:15px}main{padding:20px 16px}}
+@media(max-width:970px){nav,header small{display:none}.wrap{display:block}#mobile{display:block;max-width:40%}header{height:59px}strong{font-size:16px}.grid{grid-template-columns:minmax(0,1fr) 256px}}
+@media(max-width:760px){.grid,.cost{grid-template-columns:1fr}.player,.bar{padding:12px 10px;gap:5px}main{padding:16px 10px}h1{font-size:25px}h1 span{font-size:15px;margin-left:7px}.switch button{padding:4px 8px}header button{font-size:12px;padding:5px}#scene svg{max-height:410px}.player button{padding:5px}.bar select{max-width:58%}.player select{padding:4px}.cost{gap:12px}.bar h2{font-size:14px}}
+
+#context,#layout{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#132329;border-radius:9px;padding:12px 16px;color:#d0dce7;line-height:1.65;margin:12px 0 16px}
+#context b,#layout span,#method,#specific b{color:var(--mint)}
+#context button{white-space:nowrap}#desc{margin-bottom:0}
+#lesson{margin-top:18px;scroll-margin-top:12px}
+#layout{justify-content:space-evenly;font:14px/1.8 ui-monospace,monospace}
+#sources{margin:15px 0;gap:16px}#sources section{min-width:0;padding:17px;border-radius:10px;background:#191f2d;overflow-wrap:anywhere}
+#sources h3{font-size:16px}#sources code{display:block;margin:13px 0 5px;color:#b2c8ff}#sources small{font:12px/1.6 ui-monospace,monospace}
+#specific:not(:empty){margin:16px 0}#specific p{margin-top:5px}#method{display:block;margin:12px 0 4px}#pick{color:#d9e4f2}
+#use{margin-top:12px;padding-top:12px}
+details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:pointer}
+@media(max-width:760px){#context,#layout{align-items:flex-start;flex-direction:column;gap:4px}#layout{align-items:center}#sources{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#att{min-width:0}#att .acards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#att article{background:linear-gradient(145deg,#151d2b,#10151f)}
+#att h2{font-size:18px}#att h2+p{margin-top:7px}
+#att .acards article>p{margin-top:6px;min-height:3.6em}
+#att .acards svg{width:100%;display:block;margin:4px auto;max-width:570px}
+#att [id$=Foot]{border-top:1px solid var(--line);padding-top:12px;font-size:13px;line-height:1.9;color:#b1c0d4}
+#att [id$=Foot] b{font:600 14px ui-monospace,monospace;color:#e4edfa}
+#asteps{display:flex;gap:6px;margin:16px 0}
+#asteps button{flex:1;padding:9px 4px;font-size:13px}
+#asteps button.sel{box-shadow:inset 0 -2px var(--mint)}
+#legend{margin:10px 0 14px;gap:6px 20px}#legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#77aeff;margin-right:6px}#legend small+small i{background:#ffad66}
+#att .player{border:0;border-bottom:1px solid var(--line)}#aPlay{background:var(--mint);color:#0e2825;padding:8px 20px;font-weight:600}
+#att #aReset{font-size:21px;line-height:1}#takeaway,#math{margin-top:16px}
+#att .weights{display:flex;gap:10px;margin:12px 0}
+.weights div{flex:1;color:#cdd9ed;font:14px monospace;background:#202938;border-radius:6px;overflow:hidden;text-align:center;padding-top:9px}
+.weights i{display:block;background:#67e6c4;height:5px;margin-top:10px}
+#att .tag{font-size:13px}#att .cta{background:#173a34;color:var(--mint);padding:10px 16px;border:1px solid #275a50;border-radius:8px;display:inline-block;margin-top:12px}
+#tokenLink{display:block;margin:0 0 16px;background:#172438;border:1px solid #2b4363;padding:10px 15px;border-radius:9px;color:#a8cdff}
+@media(max-width:1180px){#att .pad{padding:13px}#att h2{font-size:16px}}
+@media(max-width:850px){#att .acards{grid-template-columns:1fr}#att .acards article>p{min-height:0}#att .acards svg{max-width:425px}#asteps{display:grid;grid-template-columns:repeat(3,1fr)}#att .player{flex-wrap:wrap}#att .player input{order:5;flex-basis:100%}#att .player select{margin-left:auto}#att .end{margin-left:0}#att .acards .end{margin-left:auto}#att .weights{gap:5px}.weights div{font-size:12px}#att .player{position:static}#att .player button{padding:8px}#aPlay{padding:8px 12px}}
+#shots{--one:#ffbb78;--two:#65e8c3;--ring:#92acff}
+#shots .sInputs label{font-size:12px;color:var(--mut);display:grid;gap:4px}
+#shots .sInputs select,#sBatch{background:#1c2636;border:1px solid #344154;border-radius:7px;font:14px system-ui;color:#f2f6fc;padding:7px 11px;height:38px}
+#sBatch{width:125px}#shots .sInputs{gap:12px 16px}
+#sSize,#sCurrent{color:#ccd9ed;margin-top:12px}#sSize b,#sCurrent b{color:var(--mint)}
+#sTiles,#sVerdict{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0}
+#sTiles article{padding:15px;background:radial-gradient(ellipse at 50% 36%,#1a2539,transparent 65%),var(--panel)}
+#sTiles svg{width:100%;max-height:245px;margin:auto}
+#sTiles h2{color:var(--tone);font-size:19px}#sTiles .phase{min-height:3.4em;font-size:13px;margin-top:6px}
+#sTiles .stageInfo{border-top:1px solid var(--line);padding-top:10px;margin:10px 0 4px;color:var(--tone);font-size:13px}
+#sTiles .rule{padding-top:9px;margin-top:10px;font-size:13px}
+#sTiles .buf{display:flex;gap:3px;margin-top:6px}
+#sTiles .buf span{flex:1;background:#1a2536;border:1px dashed #43526c;border-radius:5px;text-align:center;font:12px/25px monospace;min-width:0}
+#sTiles .buf .valid{color:var(--tone);border-style:solid}
+#sTiles .buf .ready{background:var(--tone);color:#111c2b;font-weight:bold}
+#shots .player{border-top:0}#sPlay{background:var(--mint);padding:8px 17px;color:#10251f;font-weight:bold}
+#shots .sBlock{margin-top:16px}#sTraffic{margin:14px 0}
+#sTraffic .stBar{background:#202b3c;height:10px;border-radius:6px;margin:6px 0 12px;overflow:hidden}
+#sTraffic .stBar div{height:100%;border-radius:6px}
+#shots .end{margin-left:auto}
+#sVerdict{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sVerdict section{background:#192332;padding:16px;border-radius:10px}
+#sVerdict h3{color:var(--tone);margin:5px 0}
+#sMatrix{overflow:auto;margin:12px 0}
+#sMatrix table{font-size:12px;border-spacing:4px;width:100%;white-space:nowrap;text-align:center}
+#sMatrix th{font-weight:500;color:#b3c1d9}
+#sMatrix button{width:100%;padding:7px 5px;min-width:40px;border:1px solid transparent;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#101620);font:600 12px monospace;border-radius:5px}
+#sMatrix button:hover,#sMatrix .current{border-color:white}
+#sMatrix th:first-child{position:sticky;left:0;background:var(--panel);padding:3px}
+#shotLink{display:block;margin-bottom:16px;background:#18322f;padding:10px 14px;border-radius:9px}
+@media(max-width:1160px){#sTiles article{padding:10px}#sTiles .row{gap:5px;flex-wrap:wrap}#sTiles h2{font-size:17px}#sTiles .buf span{font-size:11px}}
+@media(max-width:850px){#sTiles,#sVerdict{grid-template-columns:1fr}#sTiles .phase{min-height:0}#shots .player input{flex-basis:100%;order:6}#shots .player button{padding:7px}#sTiles svg{max-height:200px}#shots .sInputs{gap:9px}#shots .sInputs label{max-width:100%}#shots .player{position:sticky;bottom:0}#sTiles article{padding:14px}#shots .sControls{position:sticky;top:0;z-index:2;order:-1}#shots .sControls .pad{display:none}#sDemo{display:flex;flex-direction:column;margin-top:12px}#shots .sControls .player{position:static}}
+</style>
+<header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#64ecc6" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2 30 10 16 18 2 10Z" fill="#64ecc62a"/><path d="M2 17 16 25 30 17M2 24 16 32 30 24"/></svg><strong>通信实验室</strong><small>LLM COMM LAB</small><select class="end" id="mobile" aria-label="选择算子"></select><button class="end" onclick="$('#help').showModal()">读图指南</button></header>
+<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a></nav><main><section id="shots" hidden>
+<div class="row wraprow"><h1>AllReduce <span>三种实现，同一个和</span></h1><a class="end" href="#ar">基础演示 ↗</a></div>
+<p style="margin:6px 0 16px">每张 GPU 都有一份形状相同的部分和。高亮箭头指向选中的卡，卡片底部每格代表一个分块。</p>
+<article class="pad">
+<div class="row wraprow sInputs">
+<label>TP 卡数<select id="sTP"><option>2</option><option selected>4</option><option>8</option></select></label>
+<label>Decode batch size<input id="sBatch" type="number" min="1" max="131072" value="16"></label>
+<label>Hidden size<select id="sHidden"><option>2048</option><option>3584</option><option>4096</option><option>5120</option><option>6144</option><option selected>8192</option><option>12288</option><option>16384</option></select></label>
+<label>数据类型<select id="sType"><option>BF16</option><option>FP16</option><option>FP32</option></select></label>
+<label>观察接收方<select id="sGPU"></select></label>
+<button class="plain end" id="sJump">查看框架选择 ↓</button>
+</div>
+<div id="sSize"></div>
+</article>
+<div id="sDemo"><div id="sTiles"></div>
+<article class="sControls"><div class="row player wraprow">
+<button id="sZero" title="重置">↺</button><button id="sPrev">上一步</button><button id="sPlay">播放</button><button id="sNext">下一步</button><input id="sSeek" type="range" min="0" step=".01" aria-label="通信步骤"><span id="sCount"></span><select id="sSpeed" aria-label="速度"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div>
+<div class="pad"><div id="sExplain" aria-live="polite"></div><small>每次前进一个逻辑阶段或一轮。动画时间不代表耗时。高亮箭头显示选中卡收到的数据，环上其他传输用灰色显示。所有卡都在同步工作。</small></div></article></div>
+<article class="pad sBlock"><div class="row wraprow"><h2>通信量怎么算？</h2><select id="sUnit" aria-label="通信量口径" class="end"><option>单卡发送</option><option>单卡接收</option><option>单卡收发合计</option><option>全组发送</option></select></div><div id="sTraffic"></div><p id="sNote"></p><small>等大分块、同精度、单播模型。远端读取按数据流向计，接收与发送各记一次。统计有效载荷，忽略本地拷贝、屏障及协议开销。多播的物理链路流量要另测。</small></article>
+<article class="pad sBlock" id="sFramework">
+<div class="row wraprow"><h2>vLLM 和 SGLang 会选哪条路径？</h2><button class="plain end" id="sTop">回到动画 ↑</button></div>
+<p>先看一次 AllReduce 实际传入的张量，再看框架是否允许自定义内核。下方按示例 CUDA 源码推演候选路径。</p>
+<div class="row wraprow sInputs" style="margin:16px 0">
+<label>GPU 架构<select id="sArch"><option value="90">SM90 · H100 / H200</option><option value="100">SM100 · B200</option></select></label>
+<label>SGLang 实现<select id="sImpl"><option>V2 · JIT</option><option>旧版 · AOT</option></select></label>
+<label>SGLang 执行上下文<select id="sGraph"><option>CUDA Graph 捕获</option><option>Eager</option></select></label>
+<label>vLLM Torch 对称内存<select id="sSym"><option>未启用</option><option>已启用且可用</option></select></label>
+<label>自定义通信器<select id="sEnable"><option>可用</option><option>已关闭 / 不可用</option></select></label>
+</div>
+<div id="sCurrent"></div><div id="sVerdict"></div>
+<h3 class="rule">同一行数，不同 TP</h3><p>点击任意格切换 TP 和 batch size。每列对应一次普通 Decode 的请求数，假设每个请求贡献 1 行且没有填充。</p>
+<div id="sMatrix"></div>
+<small>1P = OneShot Push（主动写给对方）　1R = OneShot Pull（读取对方）　2R = TwoShot Pull　2M = TwoShot 多播　其他 = 不走本表的自定义路径</small>
+<p class="rule">模拟条件为单机全互联、通信组大小等于 TP、连续且对齐、无强制算法、使用默认工作区，且没有更高优先级的融合或通信后端先接管。这里的 Graph 指 V2 能用图配置的捕获路径。使用 CUDA Graph 时要按实际填充后的行数查表。Prefill、投机解码和混合批次可把 batch 输入改成参与本次归约的总行数。</p>
+<details><summary>源码依据与适用范围</summary>
+<p>vLLM · CUDA 示例路径，其他硬件和分支可能不同。cuda_communicator.py:241–290 会先考虑部分对称内存路径、QuickReduce、FlashInfer 等。自定义实现的上限见 distributed/device_communicators/custom_all_reduce.py:58、124–132、232–245 和 all_reduce_utils.py:31–50。阶段选择见 csrc/custom_all_reduce.cuh:562–598。</p>
+<p>SGLang · CUDA 示例路径。CUDA 默认尝试 V2，资格检查见 distributed/device_communicators/custom_all_reduce.py:348–369。自定义分派见 parallel_state.py:957–1000。V2 按 custom_all_reduce_v2.py:143–188、324–361 及 configs/custom_all_reduce_v2.py 的 SM90 / SM100 表选择，默认工作区上限 16 MiB。旧版见 kernels/aot/csrc/allreduce/custom_all_reduce.cuh:33–36、738–751。</p>
+<p>未命中时仍可能用其他实现，不能直接推断 NCCL Ring。要确认真实算法，需结合具体版本、实际张量形状、后端日志与 GPU trace。</p></details></article>
+<footer>继续探索　<a href="#ar">AllReduce 的树形与分层实现 ↗</a><a href="#rs">ReduceScatter ↗</a><a href="#attention">Token × Head ↗</a><a href="https://github.com/NVIDIA/nccl/blob/master/src/device/all_reduce.h">NCCL AllReduce 源码 ↗</a></footer>
+</section>
+<section id="att" hidden>
+<div class="row wraprow"><h1>Token × Head <span>两种通信，一组数据</span></h1><a href="#aa" class="end">返回算子 ↗</a></div>
+<p style="margin:8px 0 18px">行是 4 个 Token，列是 4 个 Head。每个格子代表一个 128 维向量，颜色标记它最初来自哪张卡。</p>
+<div class="row wraprow"><div class="switch row" id="views"><button>分片对比</button><button>完整 Attention</button></div><div class="end row wraprow" id="axis"><small>起点</small><select aria-label="初始分片" id="partition"><option>按 Token 切</option><option>按 Head 切</option></select></div>
+<div class="end row" id="focusCell"><small>追踪</small><select id="atT" aria-label="Token"></select><select id="atH" aria-label="Head"></select></div></div>
+<div id="asteps"></div>
+<div class="acards">
+<article class="pad"><div class="row"><h2>AllGather</h2><small class="end">复制 · 补全</small></div><p id="agCaption"></p><div id="agMap"></div><div id="agFoot"></div></article>
+<article class="pad"><div class="row"><h2>AllToAll</h2><small class="end">交换 · 改变分片</small></div><p id="aaCaption"></p><div id="aaMap"></div><div id="aaFoot"></div></article>
+</div>
+<div class="row wraprow" id="legend"><small><i></i>原属 GPU 0</small><small><i></i>原属 GPU 1</small><small id="symbol"></small></div>
+<article>
+<div class="row player"><button id="aReset" title="重置">↺</button><button id="aPrev" title="上一步">上一步</button><button id="aPlay">播放</button><button id="aNext" title="下一步">下一步</button><input id="aSeek" type="range" aria-label="拖动播放进度" min="0" step="0.01"><select id="aSpeed" aria-label="播放速度"><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<div class="pad" aria-live="polite"><h2 id="aTitle"></h2><p id="aText"></p></div>
+</article>
+<article class="pad" id="math"></article>
+<article class="pad" id="takeaway"></article>
+<footer>示例固定为双卡、单序列、标准多头自注意力，Q、K、V 各有 4 个 Head。省略批次维，形状均按 [Token, Head, 维度] 书写。<br>教学推演参考 <a href="https://arxiv.org/abs/2309.14509">DeepSpeed Ulysses ↗</a>具体模型可采用其他布局或融合实现。<a href="#ag">查看 AllGather 实现</a><a href="#aa">查看 AllToAll 实现</a></footer>
+</section>
+<section id="general">
+<div class="row wraprow"><h1></h1><div class="end row"><small>GPU</small><div class="switch row" id="size"></div></div></div><p id="desc"></p><div id="context"></div><a href="#allreduce" id="shotLink">⇄　对比 OneShot、TwoShot、Ring 和框架选择 →</a><a id="tokenLink" href="#attention">▦　用 Token × Head 看懂 AllGather 和 AllToAll　→</a>
+<div class="grid"><article class="stage"><div class="row bar"><i class="dot"></i><h2>通信拓扑</h2><select id="algo" class="end" aria-label="算法"></select></div><div class="row" style="padding:0 18px"><select id="focus" aria-label="聚焦通信" style="font-size:12px"></select><small id="focusNote"></small></div><div id="scene"></div><div style="padding:0 20px 15px"><b id="method"></b><p id="pick"></p></div>
+<div class="row player"><button id="reset" title="重置"></button><button id="prev" title="上一步"></button><button id="play" title="播放"></button><button id="next" title="下一步"></button><input type="range" id="seek" min="0" value="0" aria-label="已完成轮数"><span id="count" class="mono"></span><select id="speed" aria-label="速度"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div></article>
+<aside><article class="pad"><div id="story" aria-live="polite"></div><div class="row rule"><h2 id="mtitle">显存状态</h2><button id="target" class="end plain"></button></div><div class="matrix"></div><p id="hint"></p><div class="rule"><div class="row"><h2>传输明细</h2><button class="plain end" onclick="$('#detail').showModal()">全部记录 ↗</button></div><div id="sample"></div></div></article></aside></div>
+<article class="pad" id="lesson"><div class="row wraprow"><h2 id="scenario"></h2><a id="related" class="end"></a></div>
+<div id="layout"></div><p id="reason"></p>
+<h2 class="rule">vLLM 与 SGLang 怎么用</h2>
+<div class="cost" id="sources"></div><div id="specific"></div>
+<p class="mut">先看下一层需要什么数据，再看框架调用了哪个通信接口。上方动画展示可行的逻辑步骤，实际执行还取决于通信后端。仅凭 AllReduce 这个名字无法判断底层走 Ring、Tree 还是自定义内核。</p>
+<details><summary>源码版本与验证范围</summary>示例依据 vLLM 和 SGLang 的特定源码快照。路径和行号随版本变化，建议按函数名定位。张量大小为教学示例，卡数按当前组计算。静态代码能说明有哪些分支。要确认某次请求实际走了哪条，还要核对部署版本、并行配置、后端日志和 GPU trace。CUDA 路径不代表其他硬件一定支持。</details></article>
+<article class="pad" id="compare"><div class="row wraprow"><h2>算法与通信开销</h2><small class="end">逻辑模型 · 非实测</small></div><div class="options"></div><div class="cost"><div><p id="why"></p><p id="use" class="rule"></p></div><div><div class="metric"></div><div id="vol"></div></div></div></article>
+<article class="pad" style="margin-top:18px"><h2>优化实验 · 计算与通信重叠</h2><p>把独立的计算块交给 GPU，上一块算完就开始发送。拖动滑块，看还有多少通信暴露在计算之后。</p><div class="row wraprow" style="margin:14px 0"><label>分块 <select id="chunks"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label><label class="row">通信 <input id="ms" type="range" min="1" max="24" value="8"><span id="val"></span></label><small>计算固定 12 ms，每次发送启动 0.2 ms</small></div><div id="timeline"></div><small>紫色为计算，绿色为通信。独立示例假设两条执行流互不争用资源，分块过细会增加启动开销。</small></article>
+<footer>延伸阅读　<a href="https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/">vLLM 专家并行 ↗</a><a href="https://docs.sglang.io/docs/advanced_features/expert_parallelism">SGLang 专家并行 ↗</a><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html#nccl-algo">NCCL 算法 ↗</a>　<a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html">NCCL 集合通信 ↗</a><a href="https://arxiv.org/abs/2310.01889">Ring Attention ↗</a><a href="https://github.com/deepseek-ai/DeepEP">DeepEP ↗</a></footer></section></main></div>
+<dialog id="help"><h2>如何读这张图</h2><p>在 Token × Head 专题中，两张矩阵分别是两块 GPU。先看每卡占满哪些行和列，再按「完整 Attention」追踪白框里的查询。</p><p>每张 GPU 对应一个进程编号（Rank）。彩色方块代表一块数据，虚线空格代表没有有效数据。字母、数字的具体含义见显存表下方。</p><p>箭头和悬在途中的数据包预告下一轮。×4 表示一次传送四块，点「全部记录」能看每块的内容。聚焦只筛选显示的链路，所有卡仍同步更新。按播放让数据沿箭头移动，抵达后显存一起更新。按下一步直接落到本轮结束，亮边标出变化。</p><p>建议先看 AllGather 如何复制，再看 AllToAll 如何交换，最后把 AllReduce 拆成归约与收集。方向键可单步，空格播放或暂停。</p><button onclick="this.closest('dialog').close()">开始探索</button></dialog>
+<dialog id="detail"><h2>逐轮传输记录</h2><div id="events"></div><button onclick="this.closest('dialog').close()">关闭</button></dialog>
+<script>
+const $=s=>document.querySelector(s), colors=['#65e8c3','#82aaff','#ffb668','#c599ff','#f590ad','#74dcff','#e3da70','#a5de80'], letter=i=>'ABCDEFGH'[i], list=(n,f)=>Array.from({length:n},(_,i)=>f(i)),icon=d=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+const ops={
+ag:['AllGather','全收集','每张卡从一块数据开始，最终都按来源顺序拼出完整张量。','序列并行中，各卡持有不同 token，需要完整序列时可先收集。',['ring','double','direct']],
+aa:['AllToAll','全交换','每张卡给每个目标准备不同的数据。交换完成后，按来源排列成新的一行。','专家并行中，把不同 token 分给不同专家。对比 AllGather，这里每块只有一个目的地。',['pair','direct']],
+ar:['AllReduce','全归约','把所有 GPU 相同位置的数相加，再让每张卡都拿到完整的和。','张量并行中，行并行线性层的各份部分输出需要相加。',['ring','xor','tree','hier']],
+rs:['ReduceScatter','归约分散','先按位置求和，每张卡只保留与自己编号对应的一块结果。','序列并行可把部分输出求和并按 token 拆开，后续逐 token 计算能直接使用分片。',['ring','root']],
+bc:['Broadcast','广播','GPU 0 把同一份数据复制给所有其他卡。','例如从一个进程向整个并行组同步采样结果。',['tree','direct']],
+rd:['Reduce','归约','所有卡逐位置相加，只有 GPU 0 保留最终结果。','例如把多卡统计量汇总到负责记录的进程。',['tree','root']],
+ga:['Gather','收集','每张卡贡献一块，只有 GPU 0 收齐所有块。','例如集中收集分片结果进行后处理。',['tree','root']],
+sc:['Scatter','分散','GPU 0 拆开完整张量，每张卡拿到自己的那一块。','例如把一个批次按样本切给不同进程。',['tree','direct']],
+pp:['Send / Recv','点对点','激活值从第一段模型逐段传到最后一段。观察四个微批如何填满流水线。','流水线并行（PP）中，一张卡负责若干层。这里只画前向传输，省略各段计算。',['pipe','serial']],
+ep:['MoE Dispatch','专家路由','每张卡有两个 token，先按 Top‑1 路由发给专家，计算后再发回原卡。','专家并行（EP）的通信量会随路由变化。这里每卡一个专家，星号代表经过专家处理。',['even','skew']],
+cp:['Ring Attention','环形注意力','Q 留在本卡，K/V 分块沿环流动。每张卡依次看完所有 K/V 块。','上下文并行（CP）示例采用全注意力。实际还需用在线 softmax 合并各块结果，不能直接把各块注意力输出相加。',['kv','double']]
+}
+const modes={
+ring:['Ring · 环形','每轮只发给下一个邻居。分块后可均衡各卡发送量，但卡越多，轮数越多。'],
+double:['Recursive Doubling · 递归倍增','每轮与编号相差一个二进制位的伙伴交换已有块，覆盖范围翻倍。轮数更少，后几轮消息更大。'],
+direct:['Direct · 直接发送','把所有独立发送放在同一逻辑轮，链路和网卡可能争用。一轮并不代表一次传输的耗时。'],
+pair:['Pairwise · 分轮交换','第 k 轮与编号异或 k 的卡互换对应块。每轮每卡只向一个目标发送，减少同时连接数。'],
+xor:['Recursive Doubling · 递归倍增','每轮互发完整向量并求和。轮数少，但每次传输完整向量，适合关注启动开销时比较。'],
+tree:['Tree · 树形','按二叉树分组，逐层汇总或扩散。中间节点帮根节点转发，减少根节点直接联系的伙伴数。'],
+root:['Root · 集中式','数据集中到 GPU 0，根节点承担大量接收和计算。这里将多个并发接收算作一轮。'],
+hier:['Hierarchical · 分层','前后各半张卡属于两台机器。先机内求和，两个代表跨机交换，再机内广播。跨机消息集中在代表卡上。'],
+pipe:['Pipeline · 流水线','不同链路可同时传输不同微批，首批仍需走完整条链路。'],
+serial:['Serial · 串行','前一个微批到达终点，下一个微批才出发，很多链路在等待。'],
+even:['Balanced · 均衡路由','每张卡处理两个 token。相同目的地的数据合并为一条消息。'],
+skew:['Hotspot · 专家热点','每张卡的第一个 token 都选专家 0。即使总流量不大，热点专家也可能拖慢整批。'],
+kv:['Ring · 流式 KV','只保留当前 KV 块，算完再转发。真实实现可用双缓冲预取下一块，与注意力计算重叠。']}
+let n=4,key='ag',mode='ring',t=0,frames,steps,goal=false,running=false,progress=0,last=0
+function build(k,m,N){
+const ids=list(N,i=>i),reduce=['ar','rs','rd'].includes(k),width=k==='pp'?4:k==='ep'?2*N:N
+let a=ids.map(i=>list(width,j=>reduce?i+j+1:k==='aa'?letter(i)+j:k==='sc'?i?null:letter(j):k==='bc'?i+j?null:'A':k==='pp'?i?null:'μ'+j:k==='ep'?Math.floor(j/2)===i?letter(i)+(j%2):null:i===j?letter(i):null))
+let states=[a],rounds=[]
+function round(title,msg,edges,kind='copy'){
+let b=a.map(r=>r.slice()), moves=[]
+for(let [s,d,js] of edges){
+let data=js.map(j=>a[s][j]);if(!data.length)continue
+moves.push({s,d,js,data})
+if(kind==='move'||kind==='sumMove')js.forEach(j=>b[s][j]=null)
+}
+for(let {s,d,js,data} of moves)js.forEach((j,x)=>{
+let idx=k==='aa'?s:j
+b[d][idx]=kind.startsWith('sum')?(b[d][idx]||0)+data[x]:data[x]})
+
+rounds.push({title,msg,moves});states.push(a=b)
+}
+const all=i=>ids.filter(j=>a[i][j]!=null),others=ids.slice(1),h=N/2
+function tree(up,group=false){
+let size=group?h:N
+for(let r=1;r<size;r*=2){
+let step=up?r:size/(2*r),roots=ids.filter(i=>i%(step*2)===0)
+round(up?'树形汇总':'树形分发',group?'同一台机器内的 GPU 交换数据。':'每组的代表负责这一层的传输。',roots.map(i=>up?[i+step,i,all(i+step)]:[i,i+step,k==='sc'?ids.slice(i+step,i+2*step):all(i)]),up?reduce?'sumMove':'move':k==='sc'?'move':'copy')
+}}
+if(m==='one'||m==='two'){
+ const peers=fn=>ids.flatMap(i=>ids.filter(d=>i!==d).map(d=>[i,d,fn(i,d)]))
+ if(m==='one')round('OneShot','',peers(()=>ids),'sum')
+ else{
+  round('ReduceScatter','',peers((i,d)=>[d]),'sumMove')
+  round('AllGather','',peers(i=>[i]))
+ }
+}else if(k==='aa'){
+let send=ds=>round('按目的地交换','字母标来源，数字标目标。收到的数据放进来源卡对应的格子。',ds.flatMap(x=>ids.map(i=>[i,i^x,[i^x]])),'move')
+if(m==='direct')send(others);else others.forEach(x=>send([x]))
+}else if(m==='double'||m==='xor'){
+for(let x=1;x<N;x*=2)round('伙伴交换','编号按位异或 '+x+' 找到伙伴，双方同步交换'+(reduce?'并相加。':'已有的全部块。'),ids.map(i=>[i,i^x,all(i)]),reduce?'sum':'copy')
+}else if(m==='ring'||m==='kv'){
+if(reduce)for(let r=1;r<N;r++)round('ReduceScatter · 分块求和','每张卡向右传一块，接收方加到同位置。传出的部分和不再保留。',ids.map(i=>[i,(i+1)%N,[(i-r+N)%N]]),'sumMove')
+if(k!=='rs')for(let r=0;r<N-1;r++)round(k==='cp'?'轮换 KV 块':'AllGather · 环形收集',k==='cp'?'用本地 Q 处理当前块后，把 KV 交给下一张卡。':r?'转发上一轮刚收到的块，自己保留副本。':'每张卡把自己的块复制给下一张卡，最后一张传回 GPU 0。',ids.map(i=>[i,(i+1)%N,[(i-r+N)%N]]),k==='cp'?'move':'copy')
+}else if(m==='tree'||m==='hier'){
+if(k!=='bc'&&k!=='sc')tree(true,m==='hier')
+if(m==='hier')round('跨机交换','GPU 0 与 GPU '+h+' 互发机内部分和，分别得到全局和。',[[0,h,ids],[h,0,ids]],'sum')
+if(['bc','sc','ar'].includes(k))tree(false,m==='hier')
+}else if(m==='root'){
+round('集中到根节点','其他卡把数据发给 GPU 0。',others.map(i=>[i,0,all(i)]),reduce?'sumMove':'move')
+if(k==='rs')round('分发结果','每张卡只取对应的和。',others.map(i=>[0,i,[i]]),'move')
+}else if(m==='direct'){
+round('直接分发','同时向各目标发送所需块。',k==='ag'?ids.flatMap(i=>ids.filter(j=>j!==i).map(j=>[i,j,[i]])):others.map(i=>[0,i,[k==='bc'?0:i]]),k==='sc'?'move':'copy')
+}else if(k==='pp'){
+for(let r=0;r<(m==='pipe'?N+2:4*(N-1));r++)round('微批传递','μ 表示微批，编号不随层的位置改变。',ids.slice(0,-1).map(i=>[i,i+1,m==='pipe'?[r-i]:i===r%(N-1)?[Math.floor(r/(N-1))]:[]]).filter(e=>e[2].length&&e[2][0]>=0&&e[2][0]<4),'move')
+}else if(k==='ep'){
+let route=j=>m==='skew'&&j%2===0?0:(Math.floor(j/2)+j%2+1)%N
+let es=ids.flatMap(i=>ids.filter(d=>d!==i).map(d=>[i,d,[2*i,2*i+1].filter(j=>route(j)===d)]))
+round('Dispatch · 分发','每个 token 按路由到指定专家，本地命中无需通信。',es,'move')
+a=a.map(r=>r.map(x=>x?x+'*':null));states.push(a);rounds.push({title:'专家计算',msg:'各卡分别处理收到的 token。最忙的卡处理 '+Math.max(...a.map(r=>r.filter(Boolean).length))+' 个。',moves:[]})
+round('Combine · 送回','沿原路径送回计算结果，还原 token 顺序。',es.map(([s,d,j])=>[d,s,j]),'move')
+}
+return [states,rounds]}
+const paths=['M4 5h16M4 12h16M4 19h16M8 3v4m7 3v4m-4 3v4','M3 6h5l8 12h5m-4-4 4 4-4 4M3 18h5l8-12h5m-4-4 4 4-4 4','M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4M12 3v18','M4 3l8 7 8-7M12 10v5m-8 6 8-6 8 6','M12 20V5m-5 5 5-5 5 5M5 18a10 10 0 0 1 0-12m14 0a10 10 0 0 1 0 12','M3 4l9 9 9-9M12 13v8m-4-4 4 4 4-4','M3 4h5l5 8H3m0 8h5l5-8h8m-4-4 4 4-4 4','M3 12h8l6-8h4M11 12l6 8h4M11 12h10','M3 8h18l-4-4M21 16H3l4 4','M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z','M20 8a9 9 0 1 0 0 8M20 3v5h-5']
+Object.entries(ops).forEach(([k,o],i)=>{
+$('nav').insertAdjacentHTML('beforeend',(i===0?'<label>集合通信</label>':i===8?'<label>大模型并行</label>':'')+'<a href="#'+k+'">'+icon(paths[i])+o[0]+'</a>')
+$('#mobile').add(new Option(o[0],k))})
+$('#mobile').add(new Option('Token × Head','attention'))
+$('#mobile').add(new Option('AllReduce 对比','allreduce'))
+$('#mobile').onchange=e=>location.hash=e.target.value
+const choose=(v)=>{mode=v;init();$('.stage').scrollIntoView({block:'start'})}
+const attention=(()=>{
+const root=$('#att'), blue='#77aeff',orange='#ffad66',mint='#64ecc6',ink='#0e1827'
+let flow=false,headFirst=false,pos=0,active=false,prevTime=0,anim,stamp='',token=2,head=0
+const limit=()=>flow?5:2
+const names=()=>flow?['本地 QKV','交换输入','输入就绪','计算 Attention','送回输出','按 Token 复原']:['相同起点','传输中','看结果']
+function pause(){cancelAnimationFrame(anim);active=false;$('#aPlay').textContent=pos===limit()?'重播':'播放'}
+function go(p){pause();pos=Math.max(0,Math.min(limit(),p));paint()}
+function play(){
+ if(active)return pause()
+ if(pos>=limit())pos=0
+ active=true;prevTime=performance.now();$('#aPlay').textContent='暂停'
+ function tick(time){
+  pos=Math.min(limit(),pos+Math.min(90,time-prevTime)*parseFloat($('#aSpeed').value)/2000);prevTime=time
+  paint()
+  if(pos>=limit())pause();else anim=requestAnimationFrame(tick)
+ }
+ anim=requestAnimationFrame(tick)
+}
+function configure(full){
+ flow=full;stamp=''
+ $('#axis').hidden=full;$('#focusCell').hidden=!full;$('#math').hidden=!full
+ Array.from($('#views').children).forEach((el,i)=>el.classList.toggle('sel',i===+full))
+ $('#asteps').replaceChildren(...names().map((s,i)=>{const btn=document.createElement('button');btn.textContent=(i+1)+' · '+s;btn.onclick=()=>go(i);return btn}))
+ $('#aSeek').max=limit()
+ $('#symbol').textContent=flow?'白框追踪一个格子 · O 是注意力输出 · KV 表示仅有键和值':'空格表示本卡不持有该位置，箭头表示发送方向'
+ $('#takeaway').innerHTML=flow?'<h2>结果相同，数据走了两条路</h2><p>左边每卡保留自己的 Q，拿到完整 K、V 后直接算本地 Token 的全部 Head。右边每卡负责两个 Head，计算全部 Token，再把输出按 Token 发回。这里展示到输出投影 o_proj 之前。若投影权重完整复制，可在本卡继续计算。若采用张量并行切权重，还可能需要归约。</p><p class="rule">比较一次前向的单卡发送量。左边发 8 格 K + 8 格 V。右边发 4 格 Q + 4 格 K + 4 格 V，再发 4 格 O。两边都是 16 个向量，若用 BF16 则为 4 KiB。这个巧合来自双卡等分、Q/K/V 头数相同，不能外推到 GQA 或其他卡数。这里忽略协议开销、临时缓冲和因果裁剪。</p><button class="cta" id="aSwitch">回到单张量对比 →</button>':'<h2>换成 Attention，会发生什么？</h2><p>上面只交换一份张量。进入 Attention 后，AllGather 路径只需要收集 K 和 V，而 AllToAll 路径要交换 Q、K、V，还要送回计算结果。比较两条路径时，要把每次传输都算上。</p><button class="cta" id="aSwitch">演示完整 Attention →</button>'
+ $('#aSwitch').onclick=()=>{configure(!flow);root.scrollIntoView()}
+ go(0)
+}
+const clamp=x=>Math.max(0,Math.min(1,x))
+const textAt=(x,y,s,c='#b7c4d8',size=13)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="600">'+s+'</text>'
+function box(x,y,w,h,fill,edge,width=1){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+width+'"/>'}
+function map(ag){
+ const flip=!flow&&headFirst,forward=clamp((pos-.25)/1.5),back=clamp((pos-3.25)/1.5),computed=flow&&pos>=2.5
+ const X=(gpu,h)=>32+gpu*244+h*41,Y=t=>55+t*37
+ let base='',still='',moving='',tracked=''
+ for(let g=0;g<2;g++){
+  let x=X(g,0)
+  base+=textAt(x+80,19,'GPU '+g,'#e2ebfa',16)
+  for(let h=0;h<4;h++)base+=textAt(X(g,h)+18,43,'H'+h)
+  for(let t=0;t<4;t++){
+   base+=textAt(x-18,Y(t)+21,'T'+t)
+   for(let h=0;h<4;h++)base+=box(X(g,h),Y(t),36,32,'#101723','#303b50')
+  }
+ }
+ if((forward>0&&forward<1)||(back>0&&back<1&&!ag)){
+  base+=textAt(219,116,'→',back>0?orange:blue,25)+textAt(219,146,'←',back>0?blue:orange,25)
+ }
+ for(let t=0;t<4;t++)for(let h=0;h<4;h++){
+  const src=(flip?h:t)>>1,dst=(flip?t:h)>>1,c=src?orange:blue,focus=flow&&token===t&&head===h
+  function put(g,f,label,trace=false){
+   let x=X(g,h),y=Y(t),air=f>0&&f<1
+   if(air)y+=(g>src?-1:1)*Math.sin(Math.PI*f)*22
+   const el='<g data-cell="'+t+h+'" data-gpu="'+g+'">'+box(x,y,36,32,c,trace?'white':ink,trace?3:1)+textAt(x+18,y+21,label,ink,label.length>2?13:15)+'</g>'
+   if(trace)tracked+=el;else if(air)moving+=el;else still+=el
+  }
+  if(ag){
+   put(src,0,flow?computed?'O':'QKV':'T'+t+'H'+h,focus)
+   if(forward>0&&!computed)put(src+(1-2*src)*forward,forward,flow?'KV':'T'+t+'H'+h)
+  }else{
+   const f=forward-back
+   put(src+(dst-src)*f,src===dst?0:f,flow?computed?'O':'QKV':'T'+t+'H'+h,focus)
+  }
+ }
+ return '<svg viewBox="0 0 448 207" role="img" aria-label="'+(ag?'AllGather':'AllToAll')+' 双卡 Token 与 Head 分布" text-anchor="middle" font-family="ui-monospace,monospace">'+base+still+moving+tracked+'</svg>'
+}
+function math(){
+ const a=token>>1,b=head>>1
+ const scores=[.2,1.1,.6,1.5],exp=scores.map((x,i)=>i<=token?Math.exp(x):0),total=exp.reduce((v,x)=>v+x,0)
+ $('#math').innerHTML='<div class="tag">追踪 T'+token+' × H'+head+'</div><h3>同一个输出，由哪张卡算？</h3><p>AllGather 在 GPU '+a+' 计算，因为它持有 T'+token+' 的 Q。AllToAll 在 GPU '+b+' 计算，因为它负责 H'+head+'。'+(a===b?'这个位置恰好留在原卡。试试切换到 H'+(b?0:2)+'。':'算好后，GPU '+b+' 把这个输出送回 GPU '+a+'。')+'</p><div class="rule"><b>因果注意力 · 只看同一个 Head</b><p>用 T'+token+' 的 Q 与 H'+head+' 上可见位置的 K 做点积并除以 √128，经 softmax 得到权重，再加权求和对应的 V。下方用示例分数展示权重，未来位置已屏蔽。</p></div><div class="weights">'+exp.map((x,i)=>'<div>T'+i+'<br>'+(x?(x*100/total).toFixed(1)+'%':'屏蔽')+'<i style="width:'+x*100/total+'%"></i></div>').join('')+'</div><p class="mono">O[T'+token+', H'+head+'] ≈ '+exp.map((x,i)=>x?(x/total).toFixed(3)+' × V[T'+i+', H'+head+']':'').filter(Boolean).join(' + ')+'</p><small>示例缩放分数为 [0.2, 1.1, 0.6, 1.5]，两条路径使用相同输入。O 的颜色按查询 Token 来源标记。</small>'
+}
+function paint(){
+ $('#agMap').innerHTML=map(true);$('#aaMap').innerHTML=map(false)
+ $('#aSeek').value=pos
+ let i=pos<=.25?0:pos<1.75?1:pos<2.5?2:pos<=3.25?3:pos<4.75?4:5,id=[i,flow,headFirst,token,head,active,pos===0,pos===limit()].join('/')
+ if(stamp===id)return;stamp=id
+ $('#aPrev').disabled=pos===0;$('#aNext').disabled=pos===limit()
+ if(!active)$('#aPlay').textContent=pos===limit()?'重播':'播放'
+ Array.from($('#asteps').children).forEach((e,j)=>e.classList.toggle('sel',i===j))
+ const from=headFirst?'[4, 2, 128]':'[2, 4, 128]',to=headFirst?'[2, 4, 128]':'[4, 2, 128]'
+ const shape='[2, 4, 128]',swapped='[4, 2, 128]',all='[4, 4, 128]'
+ let ga,aa,gf,af,title,explain
+ if(!flow){
+  const dim=headFirst?'Head':'Token',other=headFirst?'Token':'Head'
+  ga='沿 '+dim+' 拼接。每张卡保留原来的 8 格，再复制 8 格给对方。'
+  aa='沿 '+other+' 拆开，沿 '+dim+' 拼接。每张卡留下 4 格，另外 4 格与对方互换。'
+  gf=from+' → '+all+'|每卡 8 → 16 格　·　发送 8 格'
+  af=from+' → '+to+'|每卡 8 → 8 格　·　发送 4 格'
+  title=['先看两边相同的输入','看同一格会不会留在原卡','看终态，哪张卡拥有全部 16 格？'][i]
+  explain=['现在按 '+dim+' 切，每卡都有全部 '+other+'。按「播放」追踪蓝色的 T0H2。也可以调换起点，看看从另一种分片出发会发生什么。','左边整份复制，原卡始终留有副本。右边只搬走属于对方的格子，没搬的格子一直留在原处。','左边两张卡都有完整矩阵。右边每张卡只有一半，现在按 '+other+' 切，每卡都有全部 '+dim+'。想判断用哪种通信，先问下一步要整张矩阵，还是换个维度分工。'][i]
+  if(headFirst)explain=explain.replace('T0H2','T2H0')
+ }else{
+  ga=['每卡持有两个 Token 的 Q、K、V，覆盖全部 Head。','Q 不动。两张卡互相复制全部本地 K、V。','Q 仍只有两行，K、V 已覆盖全部四行。','只计算本地两行 Q，使用完整 K、V。图中只保留输出 O。','输出已按 Token 分片，无需回传。','每卡得到两个 Token 的全部 Head。'][i]
+  aa=['与左边完全相同，先按 Token 分工。','按 Head 切开 Q、K、V，同时交换其中一半。','GPU 0 负责 H0、H1，GPU 1 负责 H2、H3。每卡都有完整序列。','按本卡的两个 Head 计算四行 Q，得到两列输出 O。','只交换输出 O，按 Token 送回，不再发送 Q、K、V。','输出重新按 Token 分片，与左边逐格对应。'][i]
+  gf=(i<2?'Q / K / V　'+shape:i===2?'Q '+shape+'　K/V '+all:'O　'+shape)+'|'+(i<1?'尚未通信':i===1?'发送 K、V 各 8 格':'每卡累计发送 16 格')
+  af=(i<3?'Q / K / V　':'O　')+(i<2||i===5?shape:swapped)+'|'+['尚未通信','发送 Q、K、V 各 4 格','每卡累计发送 12 格','每卡累计发送 12 格','再发送 4 格 O','每卡累计发送 16 格'][i]
+  title=['从投影后的 Q、K、V 开始','第一次通信 · 为 Attention 准备输入','每张卡都能访问需要的 K、V','同一条公式，两种分工','第二次通信 · 输出回到 Token 所在卡','两边都恢复成按 Token 分片'][i]
+  explain=['一个 QKV 格子叠放三个 128 维向量。白框标记追踪的查询。按播放，观察这个查询和最终输出的位置。','左边少传一种张量，但每份发送更多。右边三种张量都要传，每种只换一半。','左边图里的 KV 格没有本地查询。右边每个有颜色的格子都同时持有 Q、K、V。','每个查询只读取同一 Head 的键和值。下方可以查看一个输出的因果掩码和加权过程。','左边继续留在本卡。右边将四行两列切成上下两半，交换后按 Head 拼成两行四列。','每张卡都有本地 Token 的全部 Head，可进入输出投影。下面可以对比两条路线的发送量。'][i]
+  math()
+ }
+ $('#agCaption').textContent=ga;$('#aaCaption').textContent=aa
+ for(const [side,foot] of [['ag',gf],['aa',af]]){const [sh,bytes]=foot.split('|');$('#'+side+'Foot').innerHTML='<b>'+sh+'</b><br>'+bytes}
+ $('#aTitle').textContent=title;$('#aText').textContent=explain
+}
+for(let j=0;j<4;j++){ $('#atT').add(new Option('T'+j,j));$('#atH').add(new Option('H'+j,j)) }
+$('#atT').value=token;$('#atH').value=head
+$('#atT').onchange=$('#atH').onchange=()=>{token=+$('#atT').value;head=+$('#atH').value;paint()}
+$('#partition').onchange=e=>{headFirst=!!e.target.selectedIndex;go(0)}
+Array.from($('#views').children).forEach((e,i)=>e.onclick=()=>configure(!!i))
+$('#aPlay').onclick=play;$('#aReset').onclick=()=>go(0)
+$('#aNext').onclick=()=>go(Math.floor(pos)+1);$('#aPrev').onclick=()=>go(Math.ceil(pos)-1)
+$('#aSeek').oninput=e=>go(+e.target.value)
+return {configure,pause,play}
+})()
+
+const shots=(()=>{
+const K=1024,M=K*K,sel=id=>$('#s'+id),names=['OneShot','TwoShot','Ring'],tones=['var(--one)','var(--two)','var(--ring)']
+let p=4,batch=16,row=16384,N=batch*row,g=0,clock=0,playing=false,frame,stamp='',lastTime=0,models=[]
+const fmt=x=>{let j=x>=M*K?3:x>=M?2:x>=K?1:0;return Number((x/K**j).toFixed(4))+' '+['B','KiB','MiB','GiB'][j]}
+const cfg=()=>({arch:sel('Arch').value,legacy:!!sel('Impl').selectedIndex,eager:!!sel('Graph').selectedIndex,sym:!!sel('Sym').selectedIndex,off:!!sel('Enable').selectedIndex})
+// Thresholds in KiB. V2 tables below are clipped at the default 16 MiB workspace.
+// [push inclusive, pull inclusive, multicast lower bound, two-shot inclusive]
+const v2={
+ 90:{2:[[16384,16384,null,16384],[16384,16384,null,16384]],4:[[384,384,null,16384],[896,896,0,16384]],8:[[128,128,512,16384],[128,128,0,16384]]},
+ 100:{2:[[8192,16384,null,16384],[16384,16384,null,16384]],4:[[2304,2304,null,16384],[3072,3072,null,16384]],8:[[512,512,8192,16384],[768,768,0,16384]]}
+}
+function pick(fr,tp,size,c){
+ if(c.off)return ['其他','自定义通信器已关闭或不可用。']
+ if(fr==='sg'&&!c.legacy){
+  const [push,pull,mc,cap]=v2[c.arch][tp][+c.eager],x=size/K
+  const rule='Push ≤ '+fmt(push*K)+(pull>push?'，随后 Pull ≤ '+fmt(pull*K):'')+(pull<cap?'，之后为 TwoShot'+(mc===0?'（全部使用多播）':mc!==null?'（≥ '+fmt(mc*K)+' 可用多播）':''):'')+'。工作区上限 '+fmt(cap*K)+'。'
+  return [x<=push?'1P':x<=pull?'1R':x>cap?'其他':mc!==null&&x>=mc?'2M':'2R',rule]
+ }
+ const isV=fr==='vl',cap=(isV&&c.sym?({90:{2:8192,4:8192,8:256},100:{2:2048,4:2048,8:1024}})[c.arch][tp]:8192)*K
+ const inside=isV?size<cap:size<=cap,cut=(tp===4?512:256)*K
+ const rule='准入要求 N '+(isV?'&lt;':'≤')+' '+fmt(cap)+'。'+(tp===2?'通过后固定 OneShot。':cut>=cap&&isV?'准入上限已挡住 TwoShot 区间。':'通过后，N &lt; '+fmt(cut)+' 选 OneShot，其余选 TwoShot。')
+ return [!inside?'其他':tp===2||size<cut?'1R':'2R',rule]
+}
+const full={'1P':'OneShot · Push','1R':'OneShot · Pull','2R':'TwoShot · Pull','2M':'TwoShot · 多播','其他':'其他后端待定'}
+const hue=id=>id[0]==='1'?tones[0]:id[0]==='2'?tones[1]:'#9aabc2'
+function ranges(fr,c){
+ // Under the modeled gates every algorithm occupies one contiguous interval.
+ let start=1,items=[]
+ while(start<=131072){
+  const id=pick(fr,p,row*start,c)[0]
+  let lo=start,hi=131072
+  while(lo<hi){
+   const mid=Math.ceil((lo+hi)/2)
+   if(pick(fr,p,row*mid,c)[0]===id)lo=mid
+   else hi=mid-1
+  }
+  items.push('<span style="color:'+hue(id)+'">'+(lo===131072?'≥ '+start:start===lo?start:start+'–'+lo)+'　'+id+'</span>')
+  start=lo+1
+ }
+ return '<div class="rule"><small>Batch 区间 · TP'+p+'</small><div class="row wraprow" style="margin-top:6px">'+items.join('')+'</div></div>'
+}
+function verdict(){
+ const c=cfg()
+ sel('Graph').disabled=c.legacy
+ sel('Current').innerHTML='当前 <b>TP'+p+'　·　Batch '+batch+'　·　N = '+fmt(N)+'</b>　'+(c.legacy?'SGLang 旧版不使用 V2 图模式表。':'SGLang V2 按 Push → Pull → 多播 → 普通 TwoShot 依次匹配。')
+ sel('Verdict').innerHTML=['vl','sg'].map((fr,i)=>{
+  const [id,rule]=pick(fr,p,N,c)
+  return '<section style="--tone:'+hue(id)+'"><b>'+(i?'SGLang '+(c.legacy?'旧版':'V2'):'vLLM')+'</b><h3>'+full[id]+'</h3><p>'+rule+'</p><small>'+(id==='其他'?'未命中自定义路径，不代表一定使用 Ring。':'若前置条件成立，命中 '+id+'。')+'</small>'+ranges(fr,c)+'</section>'
+ }).join('')
+ const sizes=[...new Set([1,4,8,9,15,16,24,25,31,32,33,64,128,256,512,1024,batch])].sort((a,b)=>a-b)
+ let html='<table><thead><tr><th>Batch →</th>'+sizes.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'
+ for(const tp of [2,4,8])for(const fr of ['vl','sg']){
+  const name=(fr==='vl'?'vLLM':'SGLang')+' · TP'+tp
+  html+='<tr><th>'+name+'</th>'+sizes.map(x=>{
+   let [id]=pick(fr,tp,row*x,c)
+   return '<td><button data-tp="'+tp+'" data-b="'+x+'" class="'+(tp===p&&x===batch?'current':'')+'" style="--tone:'+hue(id)+'" title="'+name+' · Batch '+x+' · '+fmt(row*x)+' · '+full[id]+'">'+id+'</button></td>'
+  }).join('')+'</tr>'
+ }
+ const scroll=sel('Matrix').scrollLeft
+ sel('Matrix').innerHTML=html+'</tbody></table>';sel('Matrix').scrollLeft=scroll
+}
+function traffic(){
+ const factor=[1,1,2,p][sel('Unit').selectedIndex],base=N/p
+ const totals=models.map(([,st])=>st.reduce((a,r)=>a+r.moves.filter(m=>m.s===g).reduce((v,m)=>v+m.js.length,0),0)*base*factor)
+ sel('Traffic').innerHTML=totals.map((v,i)=>'<div class="row wraprow"><b>'+names[i]+'</b><small>'+(i?'2 × '+(p-1)+' × '+fmt(base):(p-1)+' × '+fmt(N))+(factor===1?'':' × '+factor)+'</small><b class="end">'+fmt(v)+'</b></div><div class="stBar"><div style="width:'+100*v/Math.max(...totals)+'%;background:'+tones[i]+'"></div></div>').join('')
+ sel('Note').textContent='TP'+p+' 下，OneShot 的单卡发送量是 TwoShot 的 '+p/2+' 倍。TwoShot 和 Ring 发送量相同，前者一次联系所有伙伴，后者每轮只发给下一张卡。'
+}
+function setup(){
+ pause()
+ p=+sel('TP').value;batch=Math.min(131072,Math.max(1,Math.trunc(+sel('Batch').value)||1));sel('Batch').value=batch
+ row=+sel('Hidden').value*(sel('Type').value==='FP32'?4:2);N=row*batch
+ if(g>=p)g=0
+ sel('GPU').replaceChildren(...list(p,i=>new Option('GPU '+i,i,false,i===g)))
+ sel('Size').innerHTML='单卡输入 N = '+batch+' 行 × '+sel('Hidden').value+' 维 × '+(row/+sel('Hidden').value)+' B = <b>'+fmt(N)+'</b>　每块 N / '+p+' = <b>'+fmt(N/p)+'</b>'
+ models=['one','two','ring'].map(m=>build('ar',m,p))
+ sel('Tiles').innerHTML=names.map((name,i)=>'<article style="--tone:'+tones[i]+'"><div class="row"><h2>'+name+'</h2><small class="end">'+(i===2?2*(p-1)+' 轮':(i+1)+' 阶段')+'</small></div><p class="phase">'+['每张卡取齐其他卡的完整输入，独立算出所有位置的和。','每卡只算自己负责的一块，再互相复制已经算好的块。','每轮从上家收一块。先沿环累加，再转发完整的和。'][i]+'</p><div id="sMap'+i+'"></div><div id="sInfo'+i+'"></div></article>').join('')
+ sel('Seek').max=2*(p-1);clock=0;stamp='';traffic();verdict();paint()
+}
+const svgText=(x,y,label,color,size)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-weight="600">'+label+'</text>'
+function renderCard(index,states,rounds,step){
+ const done=step>=rounds.length,idx=Math.min(step,rounds.length),r=rounds[Math.min(idx,rounds.length-1)]
+ const moves=r.moves.filter(e=>e.d===g),incoming=moves.reduce((s,e)=>s+e.js.length,0)
+ const received=rounds.slice(0,idx).flatMap(a=>a.moves).filter(e=>e.d===g).reduce((s,e)=>s+e.js.length,0)
+ const focus=states[idx][g],color=tones[index],isRing=index===2,coords=list(p,i=>{
+  let theta=2*Math.PI*(i-g)/p-Math.PI/2
+  if(!isRing&&i===g&&p>2)return [160,127]
+  if(!isRing)theta=2*Math.PI*((i-g+p)%p-1)/(p-1)-Math.PI/2
+  if(p===2)return [i===g?66:254,124]
+  return [160+122*Math.cos(theta),126+99*Math.sin(theta)]
+ })
+ let bg='',nodes='',packets=''
+ coords.forEach(([x,y],i)=>{
+  const hi=i===g
+  nodes+='<rect x="'+(x-24)+'" y="'+(y-15)+'" rx="8" width="48" height="30" fill="'+(hi?color:'#233247')+'" stroke="'+(hi?color:'#51647f')+'"/>'+svgText(x,y+5,'G'+i,hi?'#0e1520':'#e7edf8',15)
+ })
+ const edges=isRing?r.moves:moves
+ for(const e of edges){
+  const [x,y]=coords[e.s],[u,v]=coords[e.d],dx=u-x,dy=v-y,len=Math.hypot(dx,dy),ax=dx/len,ay=dy/len
+  const hi=e.d===g,offset=p===2&&isRing?9:0,L=Math.min(26/Math.abs(ax),17/Math.abs(ay))
+  const a=x+ax*L-ay*offset,b=y+ay*L+ax*offset,c=u-ax*L-ay*offset,d=v-ay*L+ax*offset,col=done?'#39495d':hi?color:'#526680'
+  bg+='<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+col+'" stroke-width="'+(hi?2.1:1.5)+'"/><path transform="translate('+c+' '+d+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" d="M0 0L-8 -4L-8 4Z" fill="'+col+'"/>'
+  if(!done){
+   const label=e.js.length>1?'×'+p:letter(e.js[0])
+   packets+='<g class="sPacket" data-a="'+a+'" data-b="'+b+'" data-x="'+(c-a)+'" data-y="'+(d-b)+'"><rect x="-12" y="-10" width="24" height="20" rx="5" fill="'+col+'"/>'+svgText(0,5,label,hi?'#09151e':'#ebf1fe',13)+'</g>'
+  }
+ }
+ sel('Map'+index).innerHTML='<svg viewBox="0 0 320 250" text-anchor="middle" font-family="ui-monospace,monospace" role="img" aria-label="'+names[index]+' GPU '+g+' 收取数据">'+bg+nodes+packets+'</svg>'
+ const stage=done?'✓ 完成':index===0?'直接归约':(index===1?idx===0:idx<p-1)?'ReduceScatter':'AllGather'
+ let status=done?'完整结果已写回':(index===0?(p-1)+' 份完整输入':index===1?(p-1)+' 个分块':letter(moves[0].js[0])+' 块来自 G'+moves[0].s)+' · '+fmt(incoming*N/p)
+ sel('Info'+index).innerHTML='<div class="stageInfo">'+stage+(done?'':'　'+(idx+1)+' / '+rounds.length)+'</div><small>'+status+'</small><div class="row rule">G'+g+' 累计接收<b class="end">'+fmt(received*N/p)+'</b></div><div class="buf">'+focus.map((x,j)=>'<span class="'+(x==null?'':x===states.at(-1)[g][j]?'ready':'valid')+'">'+(x??'–')+'</span>').join('')+'</div>'
+}
+function paint(){
+ const st=Math.floor(clock),end=+sel('Seek').max
+ sel('Seek').value=clock;sel('Count').textContent=st+' / '+end
+ sel('Prev').disabled=clock===0;sel('Next').disabled=clock>=end
+ sel('Play').textContent=playing?'暂停':clock===end?'重播':'播放'
+ if(stamp!==st){
+  stamp=st;models.forEach(([s,r],i)=>renderCard(i,s,r,st))
+  const text=st===0?'先看第一步。OneShot 一次拿到完整输入，TwoShot 只取自己负责的那一块，Ring 只收上一张卡的一块。':st===end?'三种实现的输出逐格相同。OneShot 多卡重复计算，TwoShot 与 Ring 各卡分担求和。':st===1?'OneShot 已得到最终结果。TwoShot 的每张卡已算好一块，接着收集其余块。Ring 按邻居顺序继续。':st<p-1?'TwoShot 也已完成。Ring 还在传部分和，两块相加后得到的块大小不变。':st===p-1?'环上每张卡只剩一个归约完成的块。接下来用 '+(p-1)+' 轮把这些块复制给所有卡。':'Ring 正在收集完整的和，每轮每卡再接收 '+fmt(N/p)+'。'
+  sel('Explain').innerHTML='<p>'+text+'</p><small>G 表示 GPU。卡片中的格子从左到右为 '+list(p,letter).join('、')+'，每格用一个数代表一块。实心表示求和完成，横线表示该块已转交。×'+p+' 表示整份输入。</small><br>'
+ }
+ const f=(!playing&&clock===st)?.47:Math.min(.96,(clock-st)*1.15)
+ document.querySelectorAll('.sPacket').forEach(el=>{let {a,b,x,y}=el.dataset;el.setAttribute('transform','translate('+(+a+x*f)+' '+(+b+y*f)+')')})
+}
+function pause(){cancelAnimationFrame(frame);playing=false}
+function jump(x){pause();clock=Math.max(0,Math.min(+sel('Seek').max,x));paint()}
+function toggle(){
+ if(playing){pause();paint();return}
+ if(clock>=+sel('Seek').max)clock=0
+ playing=true;lastTime=performance.now()
+ function tick(now){
+  clock=Math.min(+sel('Seek').max,clock+Math.min(100,now-lastTime)*parseFloat(sel('Speed').value)/1750)
+  lastTime=now;if(clock>=+sel('Seek').max)pause();paint();if(playing)frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+for(const id of ['Batch','TP','Hidden','Type'])sel(id).onchange=setup
+sel('Batch').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+sel('GPU').onchange=e=>{g=+e.target.value;stamp='';paint()}
+for(const id of ['Arch','Impl','Graph','Sym','Enable'])sel(id).onchange=verdict
+sel('Unit').onchange=traffic
+sel('Matrix').onclick=e=>{let a=e.target.closest('button');if(a){sel('TP').value=a.dataset.tp;sel('Batch').value=a.dataset.b;setup()}}
+sel('Play').onclick=toggle;sel('Zero').onclick=()=>jump(0);sel('Prev').onclick=()=>jump(Math.ceil(clock)-1);sel('Next').onclick=()=>jump(Math.floor(clock)+1)
+sel('Seek').oninput=e=>jump(+e.target.value)
+sel('Jump').onclick=()=>sel('Framework').scrollIntoView();sel('Top').onclick=()=>$('#shots').scrollIntoView()
+return {setup,pause,pick}
+})()
+
+function load(){
+const lab=location.hash==='#attention'
+attention.pause();shots.pause();stop()
+const showShots=location.hash==='#allreduce'
+$('#shots').hidden=!showShots;$('#att').hidden=!lab;$('#general').hidden=lab||showShots
+if(showShots){
+ $('#mobile').value='allreduce'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#allreduce'))
+ shots.setup();window.scrollTo(0,0);return
+}
+if(lab){
+ $('#mobile').value='attention'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#attention'))
+ attention.configure(false);window.scrollTo(0,0);return
+}
+key=Object.hasOwn(ops,location.hash.slice(1))?location.hash.slice(1):'ag';mode=ops[key][4][0];init();window.scrollTo(0,0)}
+// Each example describes the layout contract. Source references point to the inspected snapshots.
+const lessons={
+ag:['张量并行 · 拼特征','下一层要读所有特征，但每张卡只算出了不同的列。','每卡 [8, 4096/P]','按列拼接','每卡 [8, 4096]','8 个 token 的特征被分到 P 张卡。如果下一层能沿用这些分片，就可以省掉这次收集。只让一张卡看完整结果时，选 Gather。','ga',
+['列并行线性层','gather_output 开启且 TP 大于 1 时，矩阵乘法得到各自的输出列，再沿最后一维收集。','model_executor/layers/linear.py:587–589','tensor_model_parallel_all_gather'],
+['列并行线性层','普通列并行路径会检查 gather_output 和并行组。TP 组拼最后一维。权重已复制的分支直接用本地结果。','layers/linear.py:624–633','tp_group.all_gather']],
+aa:['并行布局转换 · 换分片','原来按词表切，每卡都有全部 token 的一部分分数。现在想按 token 切，每卡只取自己的完整分数。','每卡 [8, 32000/P]','交换行块','每卡 [8/P, 32000]','把图中 A2 看成 GPU 0 算出的第 2 组 token 的词表分片。GPU 2 收齐 A2、B2 等，再沿词表拼接。这里用 8 个 token、32000 个词举例。MoE 也是按目的地发，但常常不等长。','ep',
+['解码上下文并行 · DCP','一条 DCP 路径把局部注意力输出和 softmax 的归一化信息 LSE 按注意力头打包。每卡只接收自己负责的头，收齐后加权合并。要求头数能被组大小整除。','v1/attention/ops/dcp_alltoall.py:418–458','dist.all_to_all_single'],
+['输出层 · LM Head','上方词表示例对应这条可选路径。开关开启、词表确实按 TP 分片、各卡行数相等或图模式已等长填充等条件满足时，只交换目标卡负责的行。','layers/logits_processor.py:1090–1136','_tp_lm_head_all_to_all']],
+ar:['张量并行 · 合并部分和','每张卡都算了相同位置，但各自只完成了点积的一部分。下一层每张卡都要完整结果。','每卡 [8, 4096] 部分和','同位置相加','每卡 [8, 4096] 完整值','例如一行输入按特征拆成两段，两卡分别算出 2×3 和 4×5。一个输出位置的值是 6+20=26。若后续按 token 分工，可以只保留各自负责的行。','rs',
+['行并行线性层','TP 大于 1 且 reduce_results 开启时汇总部分输出。CUDA 通信器有多条候选路径，包括符合条件的自定义归约和 PyNCCL。','model_executor/layers/linear.py:1554–1559','tensor_model_parallel_all_reduce','distributed/device_communicators/cuda_communicator.py:241–290'],
+['行并行线性层','常规归约受 reduce_results、跳过标记和并行组影响。MLP 后续要做 ReduceScatter 时可以跳过这里的 AllReduce，避免重复求和。','layers/linear.py:1797–1821','tp_group.all_reduce','distributed/parallel_state.py:957–1000']],
+rs:['序列并行 · 求和后按行分工','各卡算的是部分和，但下一步的归一化只需本卡负责的 token。','每卡 [8, 4096] 部分和','求和并切行','每卡 [8/P, 4096]','每行内部的特征仍然完整，因此可以独立做 RMSNorm。若稍后必须立刻再拼回全部行，通信量优势会缩小。','ar',
+['DCP · 按头留下结果','这里分的是注意力头。先收集各卡 LSE 校正局部输出，再沿头维度做 ReduceScatter，留下本卡的头。','v1/attention/ops/common.py:181–235','cp_lse_ag_out_rs'],
+['序列并行 · o_proj / down_proj','SP 路径先将 token 补齐至 TP 的整数倍。满足融合条件时合并矩阵乘法和归约分散，否则先算完整部分和，再单独通信。','layers/layernorm_sp.py:220–248','row_parallel_gbar_matmul']],
+bc:['同步决策 · 一份结果给所有人','只有一个进程算出决定，其他进程需要执行相同选择。','源卡选出 token 42','复制','每卡都拿到 42','例如最后一个流水线阶段完成采样后，参与下一轮的阶段也要知道选中了哪个 token。图中源卡是 0，实际源卡可以不同。','sc',
+['流水线并行 · 采样结果','PP 工具中由最后一个阶段广播 sampled_tokens，让其他阶段获得相同结果。','v1/worker/gpu/pp_utils.py:30–39','torch.distributed.broadcast'],
+['稀疏注意力 · Top‑K 索引','DSA 索引器提供从注意力 TP 组 0 号卡广播索引的实现。CUDA 图捕获且有 PyNCCL 时可走对应通信器。','layers/attention/dsa/dsa_indexer.py:188–206','_broadcast_indexer_topk_from_rank0_impl']],
+rd:['集中统计 · 只要总数','各个进程有不同的局部计数，只有负责记录的进程需要总数。','各卡本地计数','相加','仅根卡得总数','假设四张卡独立处理 2、3、5、7 个请求，根卡得到 17。若所有卡都要用总数做决策，应该看 AllReduce。','ar',
+['对照 · 行并行输出','这里能确认的是 AllReduce。各卡后续都可能继续计算，只把和留在根卡无法满足这个需求。','model_executor/layers/linear.py:1558–1559','tensor_model_parallel_all_reduce'],
+['对照 · TP 归约','这里的 TP 封装也会把结果交给整个组。上方计数是教学例子，本次未确认两边在常规前向中直接使用单根 Reduce。','distributed/communication_op.py:21–23','tensor_model_parallel_all_reduce']],
+ga:['输出层 · 仅一处需要完整词表','词表切在不同 GPU 上，只有负责采样的进程需要看所有候选词分数。','每卡 [8, 32000/P]','拼词表','根卡 [8, 32000]','这里要保留每个词各自的分数，不能把不同词的分数相加。若各卡都要独立执行后续处理，改看 AllGather。','ag',
+['输出层 · 收集 logits','_gather_logits 根据 use_all_gather 选择全组收集或单根收集。单根路径中其他卡可以拿到 None。','model_executor/layers/logits_processor.py:75–87','tensor_model_parallel_gather'],
+['通信组 · 接口示例','普通分支只在目标卡分配接收列表，收完后按指定维度拼接。这里确认了接口，未据此推断默认采样路径。','distributed/parallel_state.py:1525–1559','GroupCoordinator.gather']],
+sc:['集中输入 · 分配不同子批','只有根卡持有整个批次，其他卡各自需要不同的样本。','根卡有 8 个样本','切开分发','每卡 8/P 个','这要求起点确实只有一份数据。如果请求在进入 GPU 前就已被调度器分配，各卡本地直接读取即可。','bc',
+['对照 · 每卡都有部分值','DCP 示例调用 ReduceScatter。各卡都贡献数值，需要先合并，再按头分配。它与单根 Scatter 的输入不同。','v1/attention/ops/common.py:212–235','cp_group.reduce_scatter'],
+['对照 · 序列切分','SP 中也有求和再分片的操作。本次未确认两个框架的常规前向使用单根 Scatter 分批，不能只凭函数名含 scatter 就判断。','layers/layernorm_sp.py:220–248','reduce_scatter_tensor']],
+pp:['流水线并行 · 传层间激活','模型按层分到不同卡。每个阶段只把中间结果交给下一段。','前段算完微批','发送激活','后段接着算','同一个微批有严格的先后依赖。让不同微批交错前进能减少空闲，但不会消除首个微批经过每一段的时间。','bc',
+['PP · 前向传输','GPU runner 的一条 PP 分支使用组通信发送中间张量字典。接收方根据元数据恢复对应张量。','v1/worker/gpu_model_runner.py:4279','get_pp_group().send_tensor_dict','distributed/parallel_state.py:833–948'],
+['PP · 调度器','流水线调度器通过 PP 组传递张量字典。动画固定四个微批，只展示依赖关系，实际调度会变化。','managers/scheduler_pp_mixin.py:867','pp_group.send_tensor_dict']],
+ep:['专家并行 · 按路由搬 token','门控选出专家，token 要送到持有对应权重的卡，算完再回到来源。','每卡 2 个 token','分发 → 专家计算','按原位置合并','动画采用 Top‑1。真实 Top‑K 下，同一个 token 可能交给多名专家，回传后还要按门控权重合并。均衡与热点是负载分布，和通信后端是两个独立选择。','aa',
+['同一任务的两条实现','AgRsAll2AllManager 可先用 AllGatherV 收集变长输入，再以 ReduceScatterV 合并并返回分片。源码还提供 DeepEP 高吞吐与低延迟管理器。','distributed/device_communicators/all2all.py:41–137','AgRsAll2AllManager','distributed/device_communicators/all2all.py:197–318'],
+['DeepEP · 分发与回传','DeepEPDispatcher 分开处理 dispatch 和 combine。以 DeepEP 为例，Prefill 大批量可关注 normal 的吞吐，Decode 小批量可关注 low_latency 的延迟。','layers/moe/token_dispatcher/deepep.py:981–1087','DeepEPDispatcher','layers/moe/token_dispatcher/deepep.py:744–913']],
+cp:['长上下文 · 让 Q 访问远端 KV','上下文太长，KV 按序列分布在不同卡上。每个查询都要考虑远端的键和值。','Q 留在本卡','访问各块 K/V','合并注意力结果','图中轮转的是 KV。另一种思路是各卡先算局部注意力，再传局部输出和归一化信息 LSE。两边源码示例属于后者，不能据此认定运行了图中的环。','aa',
+['DCP · 交换局部结果','可收集 LSE，再对校正后的局部输出按头做 ReduceScatter。也有打包输出和 LSE 后做 AllToAll 的路径。','v1/attention/ops/common.py:181–235','cp_lse_ag_out_rs','v1/attention/ops/dcp_alltoall.py:418–458'],
+['DCP · 读实际调用','此处 MHA 函数名含 rs，但实际先收集 LSE、加权、AllReduce，最后切出本卡的头。另有 AllToAll 分支。','layers/dcp/comm.py:45–80','cp_lse_ag_out_rs_mha','layers/dcp/comm.py:472–530']]
+}
+const choices={
+ag:{ring:'分片较大，希望每轮只跟固定邻居通信。卡数多时要等更多轮。',double:'小消息对启动延迟敏感，伙伴之间直连较好。后几轮要一次发送多块。',direct:'卡少、可并发的直连充足时值得比较。卡数增大后，同一出口会被多个目标共享。'},
+aa:{pair:'每张卡要发往多个目标，但同时发太多容易争用。逐轮配对限制并发，代价是等待更多轮。',direct:'卡数少或互联能承受并发时，可同时提交全部交换。目标多时要检查排队和拥塞。'},
+ar:{ring:'大张量、带宽主导时优先比较。每卡每轮只发一块，启动轮数较多。',xor:'短消息、启动延迟主导时值得比较。卡数翻倍只多一轮，但每轮互发完整向量。',tree:'希望分层汇总再分发时使用。这里是单树整向量示例，内部节点工作更重，和 NCCL 的实际树实现有差异。',hier:'机内快、跨机慢时，先在机内合并。若每机有多张网卡，单代表可能无法用满跨机带宽。'},
+rs:{ring:'结果继续分片使用，且希望各卡均摊发送时。相比完整环形 AllReduce，可省去后半段收集。',root:'小组可用它理解先求和再分发。根卡收下所有完整向量，大张量时容易成为瓶颈。'},
+bc:{tree:'接收者多时让中间节点协助扩散，降低源卡直接发送的份数。',direct:'接收者少且源卡出口充足时可直接扇出，接收者增加时源卡压力会上升。'},
+rd:{tree:'参与者多时，中间节点先把多个值合成一个再向上传，根卡接收更少。',root:'少量进程汇总小计数时简单直接，规模增大后根卡接收和计算集中。'},
+ga:{tree:'希望减少根卡直接接收的消息数时。中间节点需暂存并转发，根卡最终仍要接收全部远端数据。',root:'根卡能同时接收多个分片时，直接汇集可少转发。根卡入站带宽是上限。'},
+sc:{tree:'接收者多时可让中间节点代发。根卡仍需发出所有远端数据，中转增加总流量。',direct:'分片少时源卡直接发给目标，避免中转。规模大时源卡连接多。'},
+pp:{pipe:'有多个独立微批、各阶段耗时接近时，尽量填满流水线。阶段失衡会让其他卡等待。',serial:'只有一个微批或后一个任务必须等待前一个结果时，不能靠交错隐藏等待。这里用四个依次出发的微批作基线。'},
+ep:{even:'用来观察专家负载接近时的正常流程。各卡接收的 token 数接近，并不保证链路流量也相同。',skew:'排查少量专家拖慢整批时看这里。比较专家计算这一步的最大 token 数，再考虑专家重排或复制。'},
+cp:{kv:'长上下文、完整 KV 放不下时，逐块处理能限制临时驻留量。计算太短时，轮转等待仍会暴露。',double:'完整 KV 放得下且想减少通信轮数时，先收齐再算更直接。完整 KV 占用随上下文增长。'}}
+function showLesson(){
+const [topic,q,a,b,c,body,related,v,s]=lessons[key]
+const fmt=x=>x.replace('4096/P',4096/n).replace('32000/P',32000/n).replace('8/P',8/n)
+$('#context').innerHTML='<div><b>'+topic+'</b>　'+q+'</div><button class="plain" onclick="document.querySelector(\'#lesson\').scrollIntoView()">vLLM / SGLang ↓</button>'
+$('#scenario').textContent=topic
+$('#layout').innerHTML='<b>'+fmt(a)+'</b><span>→　'+b+'　→</span><b>'+fmt(c)+'</b>'
+$('#reason').textContent=body
+$('#related').textContent='对照 '+ops[related][0]+' ↗';$('#related').href='#'+related
+$('#pick').textContent=choices[key][mode]
+$('#method').textContent=modes[mode][0].split(' · ')[0]+'　适用场景'
+$('#use').textContent=ops[key][3]
+$('#sources').innerHTML=[v,s].map(([title,copy,file,fn,extra],i)=>'<section><div class="tag">'+(i?'SGLang':'vLLM')+'</div><h3>'+title+'</h3><p>'+copy+'</p><code>'+fn+'</code><small>'+(i?'python/sglang/srt/':'vllm/')+file+(extra?'<br>↳ '+extra:'')+'</small></section>').join('')
+$('#specific').innerHTML=key==='ar'?'<b>框架什么时候尝试 Custom AllReduce？</b><p>vLLM 和 SGLang 旧版的 custom_all_reduce.py 中，should_custom_ar 都检查是否启用、字节数是否为 16 的倍数、内存布局、卡间连接与大小上限。以非 HIP 分支为例，vLLM 要求小于 max_size，SGLang 旧版允许等于上限。示例中的 SGLang CUDA 默认优先尝试 V2，按架构和执行上下文查表。它们只是候选条件，还要看通信器的分派顺序。自定义实现可能绕开 NCCL。</p>':key==='ep'||key==='aa'?'<b>Prefill 和 Decode 怎么选？</b><p>Prefill 一次处理大量输入 token 时，可比较 DeepEP 的高吞吐路径。小批量 Decode 每步发送较少，更关注启动和同步延迟，可比较低延迟路径。这里说的是 MoE 专家通信，不能直接套到 LM Head 或 DCP。实际选择还取决于每步 token 数、路由偏斜、硬件与后端支持。</p>':''
+}
+
+function init(){
+stop();t=0;goal=false;
+$('#focus').replaceChildren(new Option('所有链路','-1'),...list(n,i=>new Option('聚焦 GPU '+i,i)))
+$('#focus').onchange=()=>{stop();draw()}
+progress=0
+let [name,zh,desc,use,algs]=ops[key]
+;[frames,steps]=build(key,mode,n)
+$('#general h1').innerHTML=name+'<span>'+zh+'</span>';$('#desc').textContent=desc;$('#mobile').value=key
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+key))
+$('#size').innerHTML=[2,4,8].map(v=>'<button class="'+(v===n?'sel':'')+'" onclick="n='+v+';init()">'+v+'</button>').join('')
+$('#algo').replaceChildren(...algs.map(v=>new Option(modes[v][0],v,false,v===mode)))
+$('#algo').onchange=e=>choose(e.target.value)
+$('.options').replaceChildren(...algs.map(v=>{let b=document.createElement('button');b.textContent=modes[v][0];b.className=v===mode?'sel':'';b.onclick=()=>choose(v);return b}))
+$('#seek').max=steps.length
+$('#shotLink').hidden=!['ar','rs','rd'].includes(key)
+$('#tokenLink').hidden=!['aa','ag','cp'].includes(key)
+showLesson()
+$('#why').textContent=(key==='ar'&&mode==='ring'?'前 '+(n-1)+' 轮 ReduceScatter 算出每卡负责的和，后 '+(n-1)+' 轮 AllGather 把这些和传给所有卡。':'')+modes[mode][1]+(key==='cp'&&mode==='double'?' 此对照先存下完整 KV，显存占用更大。':'')
+let stats=algs.map(v=>{let rs=build(key,v,n)[1],out=Array(n).fill(0);rs.forEach(r=>r.moves.forEach(e=>out[e.s]+=e.data.length));return [v,rs.filter(r=>r.moves.length).length,out.reduce((a,b)=>a+b),Math.max(...out)]})
+let [,r,total,max]=stats.find(x=>x[0]===mode)
+$('.metric').innerHTML='<small>通信轮数<b style="color:white">'+r+'</b></small><small>最忙单卡累计发送<b style="color:var(--mint)">'+max+' 块</b></small>'
+$('#vol').innerHTML=stats.map(([v,r,b])=>'<div class="row"><small>'+modes[v][0].split(' · ')[0]+'</small><small class="end">'+r+' 轮 · 全组发送 '+b+' 块</small></div><div style="margin:4px 0 8px;height:5px;border-radius:5px;background:'+(mode===v?'var(--mint)':'#485670')+';width:'+100*b/Math.max(...stats.map(z=>z[2]))+'%"></div>').join('')+'<small>按等大块计，转发重复计入，忽略协议开销。只在同一算子内比较。</small>'
+$('#events').innerHTML=steps.map((s,i)=>'<div class="tag" style="margin-top:14px">'+(i+1)+' · '+s.title+'</div>'+s.moves.map(record).join('<br>')+(s.moves.length?'':s.msg)).join('')
+render()}
+function record(e){return 'GPU '+e.s+' → GPU '+e.d+'　'+e.data.map((x,i)=>typeof x==='number'?letter(e.js[i])+'='+x:x).join(' ')}
+function color(x,j){return x==null?'#364153':colors[typeof x==='number'?j:x[0]==='μ'?j:x.charCodeAt(0)-65]}
+function cells(row){return row.map((x,j)=>({x,j,c:color(x,j)})).filter(o=>key!=='ep'||o.x!=null)}
+function render(){
+let done=t===steps.length,S=steps[t],state=frames[goal?steps.length:t]
+$('#seek').value=t;$('#count').textContent=t+' / '+steps.length;$('#prev').disabled=!t;$('#next').disabled=done
+$('#story').innerHTML='<div class="tag">'+(done?'COMPLETE':'STEP '+String(t+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0'))+'</div><h3>'+(done?'通信完成':S.title)+'</h3><p>'+(done?({cp:mode==='kv'?'每卡已访问全部 KV 块，表中仅显示最后驻留的块。':'每卡已收集完整 KV。',ep:'所有 token 经过专家处理后都回到了原卡。',ar:'每张卡拿到相同的逐位置求和结果。',aa:'每一行的数字相同，字母覆盖全部来源。'}[key]||'所有轮次已结束，下方显示最终的有效数据。'):S.msg)+'</p>'
+$('#target').textContent=goal?'返回当前':'查看终态';$('#mtitle').textContent=goal?'最终显存':t?'第 '+t+' 步后显存':'初始显存'
+$('.matrix').innerHTML=state.map((r,i)=>'<div class="mem" style="flex-wrap:wrap"><b>GPU '+i+'</b>'+cells(r).map(({x,c,j})=>'<span class="cell '+(x!=null?'fill':'')+(!goal&&t&&x!=null&&x!==frames[t-1][i][j]?' new':'')+'" style="--c:'+c+'">'+(x??'')+'</span>').join('')+'</div>').join('')
+$('#hint').textContent=({aa:'A2 表示由 GPU 0 发往 GPU 2 的块。每行按交换伙伴编号排，未交换的格子仍是待发数据。',cp:'字母表示 KV 来源，Q 始终留在本卡。',pp:'μ0 至 μ3 是四个微批，空格表示该位置没有数据。',ep:'字母表示来源卡，数字是本地 token 编号。只展示有效 token。',ar:'同色列对应同一位置。第一列最终为 '+list(n,i=>i+1).join(' + ')+' = '+n*(n+1)/2+'。',rs:'每种颜色对应一个位置，传走的部分和会腾出格子。',rd:'数字表示数值，同色列逐项相加。'}[key]||'字母代表不同数据块，空格表示没有有效数据。亮边标出刚收到的块。')
+$('#sample').innerHTML='<p style="margin-top:9px;font:13px/1.8 monospace;color:#a8b8cf">'+(done?'共 '+steps.reduce((v,s)=>v+s.moves.length,0)+' 条消息':S.moves.length?record(S.moves[0])+'<br>本轮共 '+S.moves.length+' 条消息':'本轮仅做本地计算')+'</p>'
+if(!done&&S.moves.length){
+let e=S.moves[0],j=e.js[0],before=frames[t][e.d][j],after=frames[t+1][e.d][j]
+if(typeof before==='number'&&typeof e.data[0]==='number'&&after===before+e.data[0])$('#sample').innerHTML+='<p style="color:var(--mint)">GPU '+e.d+' 的 '+letter(j)+' 列　'+before+' + '+e.data[0]+' = '+after+'</p>'
+}
+draw()}
+let packets=[]
+function draw(){
+let H=n===8?530:406,W=660,mobile=$('#scene').clientWidth<500
+let pos=n===2?[[149,203],[511,203]]:n===4?[[144,82],[516,82],[516,324],[144,324]]:[[104,68],[330,68],[556,68],[556,265],[556,462],[330,462],[104,462],[104,265]]
+let w=n===8?148:176,h=n===8?100:98,edges=steps[t]?.moves||[],ring=['kv','ring'].includes(mode)&&n>2
+let focus=$('#focus'),dense=steps.some(r=>r.moves.length>n)
+focus.hidden=!dense&&n<4
+$('#focusNote').textContent=dense?'可单独查看某张卡的收发':''
+if(+focus.value>=0)edges=edges.filter(e=>e.s===+focus.value||e.d===+focus.value)
+let svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,monospace" text-anchor="middle"><defs><linearGradient id="chip" x2="0" y2="1"><stop stop-color="#222d40"/><stop offset="1" stop-color="#171e2e"/></linearGradient></defs>'
+const rect=(x,y,w,h,r,f,s='none',ex='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+s+'" '+ex+'/>',txt=(x,y,v,c,size=16)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="600">'+v+'</text>'
+if(ring||t===steps.length&&n>2){
+svg+='<circle cx="330" cy="'+H/2+'" r="72" fill="#111925" stroke="#364255" stroke-dasharray="3 6"/><circle cx="330" cy="'+H/2+'" r="61" fill="none" stroke="#263448"/>'+txt(330,H/2-10,t===steps.length?'DONE':'ROUND','#8799b2',15)+txt(330,H/2+22,t===steps.length?'✓':(t+1)+' / '+steps.length,'#e7eef9',26)}
+let tokens=''
+edges.forEach(({s,d,js,data},idx)=>{
+let [x,y]=pos[s],[u,v]=pos[d],dx=u-x,dy=v-y,len=Math.hypot(dx,dy),a=dx/len,b=dy/len
+let both=edges.some(e=>e.s===d&&e.d===s),off=both?16:0,L=Math.min(w/2/Math.abs(a),h/2/Math.abs(b))+9
+let X=x+a*L-b*off,Y=y+b*L+a*off,U=u-a*L-b*off,V=v-b*L+a*off
+let bend=n===8&&((!dy&&Math.abs(dx)>400)||(!dx&&Math.abs(dy)>350))
+let midX=(X+U)/2,midY=(Y+V)/2
+if(bend){if(!dy)midY+=y<200?200:-200;else midX+=x<300?230:-230}
+let curve=bend?' Q'+midX+' '+midY+' ':' L'
+let c=color(data[0],js[0]),lab=data.length>1?'×'+data.length:data[0]
+svg+='<path id="edge'+idx+'" d="M'+X+' '+Y+curve+U+' '+V+'" stroke="'+c+'" opacity=".76" stroke-width="2.4" fill="none"/><path d="M-10 -6L1 0 -10 6Z" fill="'+c+'" transform="translate('+U+' '+V+') rotate('+Math.atan2(V-midY,U-midX)*180/Math.PI+')"/>'
+let size=String(lab).length>1?42:32
+tokens+='<g class="packet">'+rect(-size/2,-14,size,28,7,c,'#ffffff55','style="filter:drop-shadow(0 0 7px '+c+'55)"')+txt(0,6,lab,'#0d1522',17)+'</g>'
+})
+pos.forEach(([x,y],i)=>{
+let row=cells(frames[t][i]),C=colors[i],left=x-w/2,top=y-h/2
+svg+='<g>'
+for(let j=-3;j<=3;j++)for(let dir of [-1,1])svg+=rect(x+j*15-3,y+dir*(h/2+3)-4,6,8,1,'#435066')
+svg+=rect(left,top,w,h,13,'url(#chip)','#46536b','stroke-width="1.6"')+rect(left+7,top+7,w-14,h-14,8,'none','#344055')
+svg+=rect(left+18,top+20,10,10,3,C)+txt(x,top+32,'GPU '+i,'#f1f5ff',mobile?22:18)
+let cols=Math.min(4,row.length),cw=(w-32)/Math.max(cols,1),ch=row.length>8?16:row.length>4?22:36
+row.forEach(({x:z,j,c},k)=>{
+let X=left+16+(k%4)*cw,Y=top+43+Math.floor(k/4)*ch
+svg+=rect(X+2,Y,cw-4,ch-3,5,z==null?'#111824':c,c,z==null?'stroke-dasharray="4 3"':'fill-opacity=".21"')+txt(X+cw/2,Y+(ch-3)/2+(ch===16?4:6),z??'',c,ch===16?11:String(z).length>2?13:17)
+})
+svg+='</g>'})
+$('#scene').innerHTML=svg+tokens+'</svg>'
+packets=Array.from(document.querySelectorAll('.packet'),(el,i)=>{let path=$('#edge'+i);return {el,path,len:path.getTotalLength()}})
+move(running||progress?progress:.47)}
+function move(f){packets.forEach(({el,path,len},i)=>{let pt=path.getPointAtLength(len*(packets.length>8?f*.77+(i%4)*.07:f));el.setAttribute('transform','translate('+pt.x+' '+pt.y+')')})}
+$('#reset').innerHTML=icon('M3 10a9 9 0 1 1 1 7M3 4v6h6')
+$('#next').innerHTML=icon('M6 5l10 7-10 7zM19 5v14')
+$('#prev').innerHTML=icon('M18 5 8 12l10 7zM5 5v14')
+let raf;function stop(){cancelAnimationFrame(raf);running=false;$('#play').innerHTML=icon('M6 4l13 8-13 8Z');$('#play').title='播放'}
+function jump(v){stop();goal=false;t=Math.max(0,Math.min(steps.length,v));progress=0;render()}
+function toggle(){if(running)return stop();if(t===steps.length)jump(0);running=true;goal=false;last=performance.now();raf=requestAnimationFrame(tick);$('#play').title='暂停';$('#play').innerHTML=icon('M8 5v14M16 5v14');render()}
+function tick(now){if(running){progress+=Math.min(80,now-last)*parseFloat($('#speed').value)/1800;last=now
+if(progress>=1){progress=0;t++;if(t===steps.length)stop();render()}else move(Math.min(1,progress*1.16))}if(running)raf=requestAnimationFrame(tick)}
+$('#play').onclick=toggle;$('#reset').onclick=()=>jump(0);$('#prev').onclick=()=>jump(t-1);$('#next').onclick=()=>jump(t+1);$('#seek').oninput=e=>jump(+e.target.value)
+$('#target').onclick=()=>{stop();goal=!goal;render()}
+onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
+function timeline(){
+let b=+$('#chunks').value,m=+$('#ms').value,c=12/b,d=m/b+.2,finish=0,base=12+m+.2*b
+$('#val').textContent=m+' ms'
+const box=(x,d,net=false)=>'<i class="'+(net?'net':'')+'" style="position:absolute;left:'+100*x/base+'%;width:'+100*d/base+'%;height:100%"></i>',track=v=>'<div class="line" style="position:relative;background:#202838">'+v+'</div>'
+let calc='',comm=''
+for(let i=0;i<b;i++){calc+=box(i*c,c);finish=Math.max(finish,(i+1)*c);comm+=box(finish,d,true);finish+=d}
+$('#timeline').innerHTML='串行　'+base.toFixed(1)+' ms'+track(calc+list(b,i=>box(12+i*d,d,true)).join(''))+'重叠　'+finish.toFixed(1)+' ms　<span style="color:var(--mint)">节省 '+(base-finish).toFixed(1)+' ms</span>'+track(calc)+track(comm)}
+$('#ms').oninput=$('#chunks').onchange=timeline;timeline();onhashchange=load;load()
+</script></html>
