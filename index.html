@@ -53,7 +53,7 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 #sTiles h2{color:var(--tone);font-size:19px}#sTiles .phase{min-height:3.4em;font-size:13px;margin-top:6px}
 #sTiles .stageInfo{border-top:1px solid var(--line);padding-top:10px;margin:10px 0 4px;color:var(--tone);font-size:13px}
 #sTiles .rule{padding-top:9px;margin-top:10px;font-size:13px}
-#sTiles .buf{display:flex;gap:3px;margin-top:6px}
+#sTiles .sTrack{height:4px;background:#283244;border-radius:4px;overflow:hidden;margin:7px 0}#sTiles .sTrack i{display:block;background:var(--tone);height:100%;transform-origin:left}#sCount{font-variant-numeric:tabular-nums;font-size:13px}#sTiles .buf{display:flex;gap:3px;margin-top:6px}
 #sTiles .buf span{flex:1;background:#1a2536;border:1px dashed #43526c;border-radius:5px;text-align:center;font:12px/25px monospace;min-width:0}
 #sTiles .buf .valid{color:var(--tone);border-style:solid}
 #sTiles .buf .ready{background:var(--tone);color:#111c2b;font-weight:bold}
@@ -78,7 +78,7 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 <header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#64ecc6" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2 30 10 16 18 2 10Z" fill="#64ecc62a"/><path d="M2 17 16 25 30 17M2 24 16 32 30 24"/></svg><strong>通信实验室</strong><small>LLM COMM LAB</small><select class="end" id="mobile" aria-label="选择算子"></select><button class="end" onclick="$('#help').showModal()">读图指南</button></header>
 <div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a></nav><main><section id="shots" hidden>
 <div class="row wraprow"><h1>AllReduce <span>三种实现，同一个和</span></h1><a class="end" href="#ar">基础演示 ↗</a></div>
-<p style="margin:6px 0 16px">每张 GPU 都有一份形状相同的部分和。高亮箭头指向选中的卡，卡片底部每格代表一个分块。</p>
+<p style="margin:6px 0 16px">每张 GPU 都有一份形状相同的部分和。每步播放一个阶段或一轮。OneShot 在第 1 步完成，TwoShot 在第 2 步完成，Ring 继续到最后一轮。播放时长不代表实际耗时。</p>
 <article class="pad">
 <div class="row wraprow sInputs">
 <label>TP 卡数<select id="sTP"><option>2</option><option selected>4</option><option>8</option></select></label>
@@ -469,21 +469,28 @@ function renderCard(index,states,rounds,step){
   }
  }
  sel('Map'+index).innerHTML='<svg viewBox="0 0 320 250" text-anchor="middle" font-family="ui-monospace,monospace" role="img" aria-label="'+names[index]+' GPU '+g+' 收取数据">'+bg+nodes+packets+'</svg>'
- const stage=done?'✓ 完成':index===0?'直接归约':(index===1?idx===0:idx<p-1)?'ReduceScatter':'AllGather'
+ const stage=done?'✓ 已完成':index===0?'直接归约':(index===1?idx===0:idx<p-1)?'ReduceScatter':'AllGather'
  let status=done?'完整结果已写回':(index===0?(p-1)+' 份完整输入':index===1?(p-1)+' 个分块':letter(moves[0].js[0])+' 块来自 G'+moves[0].s)+' · '+fmt(incoming*N/p)
- sel('Info'+index).innerHTML='<div class="stageInfo">'+stage+(done?'':'　'+(idx+1)+' / '+rounds.length)+'</div><small>'+status+'</small><div class="row rule">G'+g+' 累计接收<b class="end">'+fmt(received*N/p)+'</b></div><div class="buf">'+focus.map((x,j)=>'<span class="'+(x==null?'':x===states.at(-1)[g][j]?'ready':'valid')+'">'+(x??'–')+'</span>').join('')+'</div>'
+ sel('Info'+index).innerHTML='<div class="stageInfo">'+stage+'　'+Math.min(idx+1,rounds.length)+' / '+rounds.length+'</div><div class="sTrack"><i></i></div><small>'+status+'</small><div class="row rule">G'+g+' 累计接收<b class="end">'+fmt(received*N/p)+'</b></div><div class="buf">'+focus.map((x,j)=>'<span class="'+(x==null?'':x===states.at(-1)[g][j]?'ready':'valid')+'">'+(x??'–')+'</span>').join('')+'</div>'
 }
 function paint(){
  const st=Math.floor(clock),end=+sel('Seek').max
- sel('Seek').value=clock;sel('Count').textContent=st+' / '+end
+ sel('Seek').value=clock
+ const current=st===end?'全部完成':(clock===st&&!playing?'待播':playing?'正在播放':'已暂停')+' · 第 '+(st+1)+' / '+end+' 步'
+ if(sel('Count').textContent!==current)sel('Count').textContent=current
  sel('Prev').disabled=clock===0;sel('Next').disabled=clock>=end
- sel('Play').textContent=playing?'暂停':clock===end?'重播':'播放'
+ const action=playing?'暂停':clock===end?'重播':clock>0?'继续':'播放'
+ if(sel('Play').textContent!==action)sel('Play').textContent=action
  if(stamp!==st){
   stamp=st;models.forEach(([s,r],i)=>renderCard(i,s,r,st))
   const text=st===0?'先看第一步。OneShot 一次拿到完整输入，TwoShot 只取自己负责的那一块，Ring 只收上一张卡的一块。':st===end?'三种实现的输出逐格相同。OneShot 多卡重复计算，TwoShot 与 Ring 各卡分担求和。':st===1?'OneShot 已得到最终结果。TwoShot 的每张卡已算好一块，接着收集其余块。Ring 按邻居顺序继续。':st<p-1?'TwoShot 也已完成。Ring 还在传部分和，两块相加后得到的块大小不变。':st===p-1?'环上每张卡只剩一个归约完成的块。接下来用 '+(p-1)+' 轮把这些块复制给所有卡。':'Ring 正在收集完整的和，每轮每卡再接收 '+fmt(N/p)+'。'
   sel('Explain').innerHTML='<p>'+text+'</p><small>G 表示 GPU。卡片中的格子从左到右为 '+list(p,letter).join('、')+'，每格用一个数代表一块。实心表示求和完成，横线表示该块已转交。×'+p+' 表示整份输入。</small><br>'
  }
- const f=(!playing&&clock===st)?.47:Math.min(.96,(clock-st)*1.15)
+ // Manual steps, scrubbing and playback all use the same position.
+ const f=clock-st
+ document.querySelectorAll('#sTiles .sTrack i').forEach((el,i)=>{
+  el.style.transform='scaleX('+Math.min(1,clock/models[i][1].length)+')'
+ })
  document.querySelectorAll('.sPacket').forEach(el=>{let {a,b,x,y}=el.dataset;el.setAttribute('transform','translate('+(+a+x*f)+' '+(+b+y*f)+')')})
 }
 function pause(){cancelAnimationFrame(frame);playing=false}
@@ -491,9 +498,9 @@ function jump(x){pause();clock=Math.max(0,Math.min(+sel('Seek').max,x));paint()}
 function toggle(){
  if(playing){pause();paint();return}
  if(clock>=+sel('Seek').max)clock=0
- playing=true;lastTime=performance.now()
+ playing=true;lastTime=performance.now();paint()
  function tick(now){
-  clock=Math.min(+sel('Seek').max,clock+Math.min(100,now-lastTime)*parseFloat(sel('Speed').value)/1750)
+  clock=Math.min(+sel('Seek').max,clock+Math.max(0,Math.min(100,now-lastTime))*parseFloat(sel('Speed').value)/1750)
   lastTime=now;if(clock>=+sel('Seek').max)pause();paint();if(playing)frame=requestAnimationFrame(tick)
  }
  frame=requestAnimationFrame(tick)
@@ -682,7 +689,7 @@ function tick(now){if(running){progress+=Math.min(80,now-last)*parseFloat($('#sp
 if(progress>=1){progress=0;t++;if(t===steps.length)stop();render()}else move(Math.min(1,progress*1.16))}if(running)raf=requestAnimationFrame(tick)}
 $('#play').onclick=toggle;$('#reset').onclick=()=>jump(0);$('#prev').onclick=()=>jump(t-1);$('#next').onclick=()=>jump(t+1);$('#seek').oninput=e=>jump(+e.target.value)
 $('#target').onclick=()=>{stop();goal=!goal;render()}
-onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
+onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
 function timeline(){
 let b=+$('#chunks').value,m=+$('#ms').value,c=12/b,d=m/b+.2,finish=0,base=12+m+.2*b
 $('#val').textContent=m+' ms'
