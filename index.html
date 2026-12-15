@@ -74,9 +74,83 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 #shotLink{display:block;margin-bottom:16px;background:#18322f;padding:10px 14px;border-radius:9px}
 @media(max-width:1160px){#sTiles article{padding:10px}#sTiles .row{gap:5px;flex-wrap:wrap}#sTiles h2{font-size:17px}#sTiles .buf span{font-size:11px}}
 @media(max-width:850px){#sTiles,#sVerdict{grid-template-columns:1fr}#sTiles .phase{min-height:0}#shots .player input{flex-basis:100%;order:6}#shots .player button{padding:7px}#sTiles svg{max-height:200px}#shots .sInputs{gap:9px}#shots .sInputs label{max-width:100%}#shots .player{position:sticky;bottom:0}#sTiles article{padding:14px}#shots .sControls{position:sticky;top:0;z-index:2;order:-1}#shots .sControls .pad{display:none}#sDemo{display:flex;flex-direction:column;margin-top:12px}#shots .sControls .player{position:static}}
+#experts{--sky:#88b8ff;--lilac:#c7a2ff;overflow-wrap:anywhere}
+#experts .epIntro{margin:8px 0 16px}
+.epPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.epForm label{display:grid;gap:5px;color:var(--mut);font-size:12px}
+.epForm select{color:#eff5ff;font-size:14px}
+#eHint{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:#d1dbee}
+#eHint b,#eSaving b,#eStory b{color:var(--mint)}
+#eSteps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0}
+#eSteps button{padding:9px 3px;font-size:13px}
+#eViz article{background:radial-gradient(ellipse at 50% 44%,#1c293c,transparent 70%),var(--panel);border-top:2px solid var(--accent)}
+#eViz h2{color:var(--accent)}
+#eViz svg{display:block;width:100%;max-height:315px;margin:6px auto}
+#eViz p{min-height:3.6em;font-size:13px}
+#eViz .epStatus{font-size:13px;color:#d9e2f4;border-top:1px solid #2a3445;padding-top:10px}
+#eViz .epStatus b{color:var(--accent)}
+.epBlock,.epControls{margin-top:15px}
+.epControls .player{border-top:0;border-bottom:1px solid var(--line)}
+#ePlay{background:var(--mint);color:#101e24;padding:8px 18px;font-weight:bold}
+#experts .epBlock h2{margin-bottom:8px}
+#eRoutes,#eLoads{margin:12px 0}
+#eRoutes button{display:flex;justify-content:space-between;width:100%;margin:3px 0;font:13px/1.45 monospace;padding:6px 10px;gap:2px}
+#eLoads .gpuLoad{margin:2px 0 11px}
+#eLoads .bars{background:#202b3d;display:flex;height:29px;border-radius:6px;overflow:hidden;margin-top:4px}
+#eLoads .bars span{display:grid;place-items:center;color:#101824;font:bold 12px monospace}
+#eTotals{margin:14px 0}#eTotals .rail{background:#202b3d;height:13px;border-radius:4px;display:flex;overflow:hidden;margin:6px 0 13px}
+#eTime .lane{height:30px;background:#202b3d;position:relative;margin:5px 0;border-radius:5px;overflow:hidden}
+#eTime .lane span{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:#0f1520;font:bold 12px monospace;border-right:1px solid #0e141d}
+#experts .epBlock .epForm{margin:12px 0}#eTime b{display:block;margin:12px 0 4px}
+#eLink{display:block;padding:10px 13px;color:#9bc5ff;background:#192b42;border-radius:8px;margin-bottom:15px}
+@media(max-width:1130px){#eViz article{padding:11px}#eSteps button{font-size:12px}}
+@media(max-width:850px){.epPair{grid-template-columns:1fr}#eSteps{grid-template-columns:repeat(4,1fr)}#eViz svg{max-height:245px}#experts .player input{flex-basis:100%;order:6}#experts .player{position:sticky;top:0;z-index:3;padding:8px;gap:5px}#experts .player button{padding:6px}#experts .end{margin-left:0}#eViz .end{margin-left:auto}#eStory{padding:12px}#eViz p{min-height:0}#eTime .lane span{font-size:10px}}
+#eQueue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+#eQueue>div{background:#192432;padding:11px;border-radius:8px}
+#eQueue .row{margin-top:5px;gap:4px;flex-wrap:wrap}
+#eQueue span{padding:3px 7px;color:#bfcce0;background:#263549;border-radius:5px;font:13px monospace}
+#eQueue .chosen{background:var(--mint);color:#101723}
+#eQueue small{min-width:26px}
+@media(max-width:850px){#eQueue{grid-template-columns:1fr}#eDemo{display:flex;flex-direction:column}#experts .epControls{display:contents}#experts .player{order:-1;border-radius:9px;margin-bottom:10px}#eSteps{scroll-margin-top:96px}}
 </style>
 <header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#64ecc6" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2 30 10 16 18 2 10Z" fill="#64ecc62a"/><path d="M2 17 16 25 30 17M2 24 16 32 30 24"/></svg><strong>通信实验室</strong><small>LLM COMM LAB</small><select class="end" id="mobile" aria-label="选择算子"></select><button class="end" onclick="$('#help').showModal()">读图指南</button></header>
-<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a></nav><main><section id="shots" hidden>
+<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a></nav><main><section id="experts" hidden>
+<div class="row wraprow"><h1>EP 专家并行 <span>一个 token 的往返</span></h1><a href="#ep" class="end">基础拓扑 ↗</a></div>
+<p class="epIntro">把 8 个专家的权重分到 4 张 GPU，每卡常驻两个专家。路由器为每个 token 选专家。跨卡搬运的是隐藏向量和结果，专家权重留在原地。</p>
+<article class="pad">
+<div class="row wraprow epForm">
+<label>路由分布<select id="eRoute"><option>均衡</option><option>专家 E0 热点</option><option>只选本卡专家</option></select></label>
+<label>每个 token 选几位专家<select id="eK"><option value="2">Top‑2</option><option value="1">Top‑1</option></select></label>
+<label>跟踪 token<select id="eToken"></select></label>
+<label>左侧对照路径<select id="eBase"><option>按专家逐份发送</option><option>AllGather + ReduceScatter</option></select></label>
+<button id="eReset" class="plain end">恢复示例</button>
+</div>
+<div id="eHint"></div>
+</article>
+<div id="eSteps"></div>
+<div id="eDemo"><div class="epPair" id="eViz"></div>
+<article class="epControls">
+<div class="row player wraprow"><button id="eZero" title="从头开始">↺</button><button id="ePrev">上一步</button><button id="ePlay">播放</button><button id="eNext">下一步</button><input type="range" id="eSeek" min="0" max="6" step=".001" aria-label="EP 步骤"><span class="mono" id="eIndex"></span><select id="eSpeed" aria-label="播放速度"><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<div class="pad" id="eStory" aria-live="polite"></div></article></div>
+<article class="pad epBlock"><div class="row wraprow"><h2>放大到整个批次</h2><small class="end">点选任一 token 跟踪它</small></div>
+<div class="epPair"><div id="eRoutes"></div><div id="eLoads"></div></div>
+<p id="eHot"></p>
+<h3 class="rule">分发后，专家一次算哪些 token？</h3>
+<p>下面把同一批输入从按来源排列改为按专家排列。高亮的是正在追踪的 token，框内数字是它在打包前的原始编号。</p>
+<div id="eQueue"></div><p id="eOrder"></p></article>
+<article class="pad epBlock"><div class="row wraprow"><h2>跨卡通信量 · 全组共 8 个 token</h2><label class="row end">隐藏维度<select id="eDim"><option>4096</option><option selected>8192</option><option>16384</option></select></label></div>
+<div id="eTotals"></div><p id="eSaving"></p>
+<details><summary>展开计算过程与假设</summary><div id="eProof"></div><p>按等长 BF16 向量、相同精度的专家输出估算全组发送量，接收端不重复计数。本地命中、索引、路由权重、填充、跨节点中转与协议开销未计。全收集路线采用等长 Ring 的全组有效载荷。分发和回传对称属于本例假设。</p></details></article>
+<article class="pad epBlock"><h2>另一种优化 · 把通信和专家计算交错执行</h2><p>把 8 个 token 分成独立的微批。第 1 批执行专家计算时，通信流可以开始分发第 2 批。每个微批仍要先分发、再计算、最后回传。</p>
+<div class="row wraprow epForm"><label>微批数<select id="eChunks"><option>1</option><option selected>2</option><option>4</option></select></label><small>独立时间模型 · 分发共 4 ms，计算共 8 ms，回传共 4 ms，每次通信启动 0.2 ms</small></div>
+<div id="eTime"></div><small>蓝色 D 为分发，紫色 E 为计算，绿色 C 为回传，数字代表微批。示例使用一条通信流和一条计算流，先排所有分发再排回传，假设等分、资源无争用。时间为教学假设，与上方流量独立。</small></article>
+<article class="pad epBlock"><h2>在推理框架里怎么对照？</h2><div class="epPair">
+<div><h3>vLLM</h3><p>左侧可切换到全收集路径。AgRsAll2AllManager 的 dispatch 收集隐藏向量、专家编号和权重，各卡只算本地专家。combine 用 ReduceScatterV 汇总并按来源分片。这个实现能处理不等长输入。另有面向 DeepEP 的后端。</p><small>distributed/device_communicators/all2all.py · dispatch / combine</small></div>
+<div><h3>SGLang / DeepEP</h3><p>本例参考的 DeepEP 路径中，普通模式先统计各目标的接收布局再 dispatch，combine 使用先前保存的映射。大批 Prefill 常关注吞吐，小批 Decode 常关注低延迟。低延迟路径可在 combine 传入 Top‑K 权重。后端版本、硬件和批次都会影响实际选择。</p><small>layers/moe/token_dispatcher/deepep.py · _dispatch_core / _combine_core</small></div>
+</div><p class="rule">右图展示按目标卡去重、目的地局部加权与回传的可行算法。真实实现可能按专家展开，权重也可能在其他步骤应用。Top‑K 路由经过筛选后必须保留每个专家的贡献，合并时只加权一次。时间线展示的是另一种可独立使用的优化。</p></article>
+<footer>源码与延伸阅读　<a href="https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/">vLLM EP ↗</a><a href="https://docs.sglang.io/docs/advanced_features/expert_parallelism">SGLang EP ↗</a><a href="https://github.com/deepseek-ai/DeepEP">DeepEP ↗</a><a href="#aa">AllToAll ↗</a></footer>
+</section>
+<section id="shots" hidden>
 <div class="row wraprow"><h1>AllReduce <span>三种实现，同一个和</span></h1><a class="end" href="#ar">基础演示 ↗</a></div>
 <p style="margin:6px 0 16px">每张 GPU 都有一份形状相同的部分和。每步播放一个阶段或一轮。OneShot 在第 1 步完成，TwoShot 在第 2 步完成，Ring 继续到最后一轮。播放时长不代表实际耗时。</p>
 <article class="pad">
@@ -136,7 +210,7 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 <footer>示例固定为双卡、单序列、标准多头自注意力，Q、K、V 各有 4 个 Head。省略批次维，形状均按 [Token, Head, 维度] 书写。<br>教学推演参考 <a href="https://arxiv.org/abs/2309.14509">DeepSpeed Ulysses ↗</a>具体模型可采用其他布局或融合实现。<a href="#ag">查看 AllGather 实现</a><a href="#aa">查看 AllToAll 实现</a></footer>
 </section>
 <section id="general">
-<div class="row wraprow"><h1></h1><div class="end row"><small>GPU</small><div class="switch row" id="size"></div></div></div><p id="desc"></p><div id="context"></div><a href="#allreduce" id="shotLink">⇄　对比 OneShot、TwoShot、Ring 和框架选择 →</a><a id="tokenLink" href="#attention">▦　用 Token × Head 看懂 AllGather 和 AllToAll　→</a>
+<div class="row wraprow"><h1></h1><div class="end row"><small>GPU</small><div class="switch row" id="size"></div></div></div><p id="desc"></p><div id="context"></div><a id="eLink" href="#expert">◈　跟踪一个 token 的完整路径，比较 EP 分发与合并优化 →</a><a href="#allreduce" id="shotLink">⇄　对比 OneShot、TwoShot、Ring 和框架选择 →</a><a id="tokenLink" href="#attention">▦　用 Token × Head 看懂 AllGather 和 AllToAll　→</a>
 <div class="grid"><article class="stage"><div class="row bar"><i class="dot"></i><h2>通信拓扑</h2><select id="algo" class="end" aria-label="算法"></select></div><div class="row" style="padding:0 18px"><select id="focus" aria-label="聚焦通信" style="font-size:12px"></select><small id="focusNote"></small></div><div id="scene"></div><div style="padding:0 20px 15px"><b id="method"></b><p id="pick"></p></div>
 <div class="row player"><button id="reset" title="重置"></button><button id="prev" title="上一步"></button><button id="play" title="播放"></button><button id="next" title="下一步"></button><input type="range" id="seek" min="0" value="0" aria-label="已完成轮数"><span id="count" class="mono"></span><select id="speed" aria-label="速度"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div></article>
 <aside><article class="pad"><div id="story" aria-live="polite"></div><div class="row rule"><h2 id="mtitle">显存状态</h2><button id="target" class="end plain"></button></div><div class="matrix"></div><p id="hint"></p><div class="rule"><div class="row"><h2>传输明细</h2><button class="plain end" onclick="$('#detail').showModal()">全部记录 ↗</button></div><div id="sample"></div></div></article></aside></div>
@@ -245,6 +319,7 @@ $('nav').insertAdjacentHTML('beforeend',(i===0?'<label>集合通信</label>':i==
 $('#mobile').add(new Option(o[0],k))})
 $('#mobile').add(new Option('Token × Head','attention'))
 $('#mobile').add(new Option('AllReduce 对比','allreduce'))
+$('#mobile').add(new Option('EP 专家并行','expert'))
 $('#mobile').onchange=e=>location.hash=e.target.value
 const choose=(v)=>{mode=v;init();$('.stage').scrollIntoView({block:'start'})}
 const attention=(()=>{
@@ -517,11 +592,176 @@ sel('Jump').onclick=()=>sel('Framework').scrollIntoView();sel('Top').onclick=()=
 return {setup,pause,pick}
 })()
 
+const expertLab=(()=>{
+const el=id=>$('#e'+id),steps=['本地输入','选专家','分组打包','分发','专家计算','回传','加权合并']
+const blue='#88b8ff',green='#64ecc6',purple='#c7a2ff',amber='#ffbd84'
+const routes=[[2,3],[4,7],[4,5],[6,1],[6,7],[0,3],[0,1],[2,5]]
+const range=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((s,x)=>s+x,0)
+let t=0,playing=false,raf,prev,selected=0,rows=[],broadcast=false
+function make(i){
+ const src=i>>1,k=+el('K').value,mode=el('Route').selectedIndex
+ const ids=(mode===2?[2*src+i%2,2*src+1-i%2]:mode===1?[0,1+i%7]:routes[i]).slice(0,k)
+ const jobs=ids.map((e,j)=>({e,d:e>>1,w:k===1?1:j===0?.6:.4,v:10*(e+1)+i}))
+ const groups=Array.from(new Set(jobs.map(j=>j.d))).map(d=>({d,jobs:jobs.filter(j=>j.d===d)}))
+ const value=js=>sum(js.map(j=>j.w*j.v))
+ return {i,src,jobs,groups,value,out:value(jobs)}
+}
+const num=x=>Number(x.toFixed(2))
+function packets(r,kind){
+ if(kind===0)return r.jobs.map(j=>({d:j.d,jobs:[j]}))
+ if(kind===1)return range(4).map(d=>({d,jobs:r.jobs.filter(j=>j.d===d)}))
+ return r.groups
+}
+function traffic(kind){
+ return sum(rows.map(r=>packets(r,kind).filter(x=>x.d!==r.src).length))
+}
+const text=(x,y,v,c='#c4d0e4',s=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" fill="'+c+'" font-weight="600">'+v+'</text>'
+const rect=(x,y,w,h,c,stroke='#34445b')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+c+'" stroke="'+stroke+'"/>'
+function chart(kind,r,step){
+ const dense=kind===1,packed=kind===2,color=packed?green:amber,items=packets(r,kind)
+ const remote=items.filter(a=>a.d!==r.src).length
+ const caption=packed?'同一个 token 去同一张卡只发一份，卡内分别计算，再把加权结果合成一份送回。':dense?'每卡收齐所有输入，只算本地专家。无贡献的位置填零，再按来源归约分散。':'每选中一个远端专家就发一份输入。每位专家各自返回结果，由来源卡乘权重后相加。'
+ let bg='',lines='',labels='',dots=''
+ const Y=d=>57+d*58,origin=Y(r.src),start=2,end=4
+ for(const d of range(4)){
+  const y=Y(d),here=r.jobs.filter(j=>j.d===d)
+  bg+=rect(2,y-26,460,52,d===r.src?'#192f42':'#141e2d',d===r.src?'#416185':'#2a3549')+text(24,y+5,'G'+d,d===r.src?blue:'#a3b1c6',14)
+  for(const j of [0,1]){
+   const e=d*2+j,job=here.find(a=>a.e===e),on=step>=1&&job,ready=step>=4&&job
+   const x=204+j*59
+   labels+=rect(x-26,y-19,52,38,ready?'#44365d':on?'#283952':'#1a2433',on?purple:'#394359')+text(x,y+(on? -3:5),'E'+e,on?purple:'#9aa8bd',14)
+   if(on)labels+=text(x,y+13,ready?job.v:Math.round(job.w*100)+'%',ready?'#fff':blue,12)
+  }
+  if(dense&&step>=3&&here.length===0)labels+=text(157,y+5,step>=4?'0':'副本','#98a6c0',12)
+ }
+ if(step>=2)items.forEach((a,j)=>{
+  const same=items.filter(o=>o.d===a.d),off=same.length>1?(same.indexOf(a)?12:-12):0
+  const y=Y(a.d)+off,local=a.d===r.src,c=local?'#a6b4cb':color
+  const p1='M99 '+(origin+off)+' C137 '+(origin+off)+' 132 '+y+' 175 '+y
+  const p2='M291 '+y+' C338 '+y+' 328 '+(origin+off)+' 383 '+(origin+off)
+  const v=packed||dense?num(r.value(a.jobs)):a.jobs[0].v
+  for(const returning of [false,true]){
+   if(returning&&step<4)continue
+   const path=returning?p2:p1,from=returning?end:start,arrived=t>=from+1
+   const id='ep'+kind+'_'+j+'_'+Number(returning),yc=returning?origin+off:y,xc=returning?382:174
+   lines+='<path id="'+id+'" d="'+path+'" fill="none" stroke="'+c+'" stroke-width="2" opacity="'+(arrived?.6:1)+'" '+(local?'stroke-dasharray="4 4"':'')+'/><path d="M'+xc+' '+yc+'l-7 -4v8Z" fill="'+c+'"/>'
+   if(!arrived){
+    dots+='<g class="epPacket" data-edge="'+id+'" data-from="'+from+'">'+rect(-15,-10,30,20,c,c)+text(0,4,returning?v:'T'+r.i,'#0a1520',12)+'</g>'
+   }else if(returning&&step===5){
+    labels+=text(359,origin+5+(j-(items.length-1)/2)*13,v,c,12)
+   }
+  }
+ })
+ labels+=rect(46,origin-17,52,34,'#223e62',blue)+text(72,origin+5,'T'+r.i,blue,16)
+ labels+=rect(384,origin-17,62,34,step===6?'#19453e':'#172232',step===6?green:'#465773')+text(415,origin+5,step===6?num(r.out):'?',step===6?green:'#97a8c3',16)
+ const header=text(72,18,'来源',blue)+text(233,18,'常驻专家',purple)+text(415,18,'输出',green)
+ const svg='<svg viewBox="0 0 464 261" role="img" aria-label="T'+r.i+' 从 GPU '+r.src+' 分发给专家并返回" font-family="ui-monospace,monospace" text-anchor="middle">'+header+bg+lines+labels+dots+'</svg>'
+ const sent=remote*((step>=3?1:0)+(step>=5?1:0))
+ return '<article class="pad" style="--accent:'+color+'"><div class="row wraprow"><h2>'+(packed?'按目标卡合并':dense?'全收集 + 归约分散':'逐专家发送')+'</h2><small class="end">T'+r.i+' 往返 '+2*remote+' 份</small></div><p>'+caption+'</p>'+svg+'<div class="epStatus">'+(dense?'等价远端份数':'跨卡已送达')+' <b>'+sent+' / '+remote*2+'</b>　'+(step===6?'输出 = '+num(r.out):step>=4?'待合并贡献 '+items.map(a=>packed||dense?num(r.value(a.jobs)):a.jobs[0].v).join('、'):remote+' 份跨卡输入')+'</div></article>'
+}
+function stepText(r,s){
+ const es=r.jobs.map(j=>'E'+j.e+'（G'+j.d+'，'+Math.round(j.w*100)+'%）').join('、')
+ const local=r.jobs.filter(j=>j.d===r.src).length
+ const eq=r.jobs.map(j=>j.w+' × '+j.v).join(' + ')+' = '+num(r.out)
+ const same=r.groups.length<r.jobs.length
+ return [
+ 'G'+r.src+' 持有 T'+r.i+' 的隐藏向量。先在本卡算每个专家的路由分数。每一行是一张 GPU，方框 E0～E7 是固定在各卡上的专家。',
+ '路由器给 T'+r.i+' 选中 '+es+'。百分比是本例归一化后的门控权重。专家处理的是同一个输入向量。',
+ (same?'两个专家都在 G'+r.groups[0].d+'，右侧保留两个专家编号和权重，共享一份输入。':'每个被选专家都在不同卡上，单靠同卡去重不会减少本 token 的份数。')+'本地命中 '+local+' 个专家，虚线表示卡内操作。'+(broadcast?'左图画的是等价贡献，真实集合通信可能经邻居中转。':''),
+ '输入已到达。目标卡按专家整理 token，让同一专家一次处理多行。下方「分发后」列出了所有专家的队列。即使两位专家共享一份传输，也要各做一次计算。',
+ '彩色专家框显示示例输出的一个维度。右侧先在目标卡按门控权重做局部求和。'+(broadcast?'左侧各卡也先加权，无匹配时贡献 0。':'左侧保留每个专家的原始输出。'),
+ '根据分发时保留的映射，把结果送回 G'+r.src+' 的 T'+r.i+' 槽位。'+(broadcast?'左侧 ReduceScatter 同时完成求和和分片。':'左侧还需在来源卡应用门控权重。')+'右侧收到的是已加权的部分和。',
+ '两条路径都得到 <b>'+eq+'</b>。右侧只把部分和相加，无需再乘一次权重。真实实现的每个输出维度都这样处理，浮点顺序可能引入微小差异。'
+ ][s]
+}
+let lastStep=-1
+function paint(){
+ const s=Math.floor(t),r=rows[selected]
+ if(s!==lastStep){
+  lastStep=s;el('Viz').innerHTML=chart(+broadcast,r,s)+chart(2,r,s)
+  el('Story').innerHTML='<h2>'+steps[s]+' · T'+selected+'</h2><p>'+stepText(r,s)+'</p>'
+  Array.from(el('Steps').children).forEach((b,i)=>b.classList.toggle('sel',s===i))
+  el('Index').textContent=(s+1)+' / 7'
+ }
+ document.querySelectorAll('.epPacket').forEach(dot=>{
+  const path=document.getElementById(dot.dataset.edge),v=Math.max(0,Math.min(1,t-dot.dataset.from))
+  const pt=path.getPointAtLength(v*path.getTotalLength())
+  dot.setAttribute('transform','translate('+pt.x+' '+pt.y+')')
+ })
+ el('Index').textContent=t>2&&t<3?'分发中':t>4&&t<5?'回传中':(s+1)+' / 7'
+ el('Seek').value=t;el('Prev').disabled=t===0;el('Next').disabled=t===6
+ const action=playing?'暂停':t===6?'重播':t>0?'继续':'播放'
+ if(el('Play').textContent!==action)el('Play').textContent=action
+}
+function pause(){cancelAnimationFrame(raf);playing=false}
+function go(v){pause();t=Math.max(0,Math.min(6,v));paint()}
+function toggle(){
+ if(playing){pause();paint();return}
+ if(t>=6)t=0
+ playing=true;prev=performance.now();paint()
+ function frame(now){
+  t=Math.min(6,t+Math.max(0,Math.min(100,now-prev))*parseFloat(el('Speed').value)/2600);prev=now
+  if(t===6)pause()
+  paint();if(playing)raf=requestAnimationFrame(frame)
+ }
+ raf=requestAnimationFrame(frame)
+}
+function totals(){
+ const a=[traffic(0),traffic(1),traffic(2)],ki=+el('Dim').value*2/1024
+ el('Totals').innerHTML=a.map((n,i)=>'<div class="row wraprow"><b>'+['逐专家发送','全收集 + 归约分散','按目标卡合并'][i]+'</b><small>分发 '+n+' 份 + 回传 '+n+' 份</small><b class="end">'+n*2*ki+' KiB</b></div><div class="rail"><i style="background:'+ [amber,blue,green][i]+';width:'+n/Math.max(...a)*100+'%"></i></div>').join('')
+ el('Saving').innerHTML=a[0]?'按目标卡合并比逐专家发送少传 <b>'+2*(a[0]-a[2])+' 份向量（'+num(100*(a[0]-a[2])/a[0])+'%）</b>。只有同一个 token 命中同一远端卡的多个专家时，这项去重才会减少有效载荷。':'全部命中本地，定向分发无需跨卡。全收集仍会复制输入。'
+ el('Proof').innerHTML='<p>一份向量 = '+el('Dim').value+' × 2 B = '+ki+' KiB。逐专家统计每个 token 的远端专家数，依次为 '+rows.map(r=>r.jobs.filter(j=>j.d!==r.src).length).join(' + ')+' = '+a[0]+'。按目标卡去重后为 '+rows.map(r=>r.groups.filter(j=>j.d!==r.src).length).join(' + ')+' = '+a[2]+'。全收集时每份输入送到其余 3 卡，8 × 3 = 24 份，归约分散再传等量数据。</p>'
+}
+function update(reset=true){
+ selected=+el('Token').value;broadcast=!!el('Base').selectedIndex;rows=range(8).map(make)
+ const r=rows[selected],counts=range(8).map(e=>rows.filter(a=>a.jobs.some(j=>j.e===e)).length)
+ const load=range(4).map(d=>counts[2*d]+counts[2*d+1]),max=Math.max(...load)
+ el('Hint').innerHTML='<b>G'+r.src+' · T'+selected+'</b>　→　'+r.jobs.map(j=>'E'+j.e+' 在 G'+j.d+'（'+Math.round(j.w*100)+'%）').join('　+　')+'　→　回到 G'+r.src+'。<br><small>试试均衡 Top‑2 的 T0 和 T1，观察两个专家在同一卡和不同卡的区别。数字为一个输出维度的示例值。</small>'
+ el('Routes').innerHTML=rows.map(o=>'<button data-row="'+o.i+'" class="'+(o.i===selected?'sel':'')+'"><b>G'+o.src+' · T'+o.i+'</b><span>→</span><span>'+o.jobs.map(j=>'E'+j.e+'@G'+j.d).join(' + ')+'</span></button>').join('')
+ el('Loads').innerHTML=load.map((n,d)=>'<div class="gpuLoad"><div class="row">GPU '+d+'<small class="end">E'+2*d+' × '+counts[2*d]+'　E'+(2*d+1)+' × '+counts[2*d+1]+'　共 '+n+' 次</small></div><div class="bars">'+[0,1].map(j=>'<span style="width:'+100*counts[2*d+j]/max+'%;background:'+(j?purple:blue)+'"></span>').join('')+'</div></div>').join('')
+ el('Hot').textContent='全批共 '+sum(load)+' 次专家计算。最忙的卡处理 '+max+' 次，平均每卡 '+sum(load)/4+' 次。'+(max>sum(load)/4?'分发去重不会改变这个差距。热点持续时可考虑复制热点专家并重新分配请求，代价是额外显存。':'当前各卡任务数相同。切换热点路由，看看谁会成为最慢的卡。')
+ el('Queue').innerHTML=range(4).map(d=>'<div><b>GPU '+d+'</b>'+[2*d,2*d+1].map(e=>{
+  const queue=rows.filter(o=>o.jobs.some(j=>j.e===e))
+  return '<div class="row"><small>E'+e+'</small>'+(queue.map(o=>'<span class="'+(o.i===selected?'chosen':'')+'">T'+o.i+'</span>').join('')||'<small>空</small>')+'</div>'
+ }).join('')+'</div>').join('')
+ el('Order').textContent='T'+selected+' 出现在 '+r.jobs.map(j=>'E'+j.e).join(' 和 ')+' 的计算队列。每位专家用自己的权重处理一批向量，之后按保留的来源与位置映射，把各份贡献放回 G'+r.src+' 的第 '+(1+selected%2)+' 个 token。'
+ totals();lastStep=-1;go(reset?0:t)
+}
+function timeline(){
+ const k=+el('Chunks').value,d=4/k+.2,e=8/k,base=k*(2*d+e)
+ const piece=(x,len,label,c)=>'<span style="left:'+100*x/base+'%;width:'+100*len/base+'%;background:'+c+'">'+label+'</span>'
+ let serial='',comm='',compute='',cc=0,net=k*d
+ for(let i=0;i<k;i++){
+  let x=i*(2*d+e)
+  serial+=piece(x,d,'D'+i,blue)+piece(x+d,e,'E'+i,purple)+piece(x+d+e,d,'C'+i,green)
+  comm+=piece(i*d,d,'D'+i,blue)
+  cc=Math.max(cc,(i+1)*d);compute+=piece(cc,e,'E'+i,purple);cc+=e
+  net=Math.max(net,cc);comm+=piece(net,d,'C'+i,green);net+=d
+ }
+ el('Time').innerHTML='<b>串行　'+num(base)+' ms</b><div class="lane">'+serial+'</div><b>交错　'+num(net)+' ms　·　省下 '+num(base-net)+' ms</b><div class="lane">'+comm+'</div><div class="lane">'+compute+'</div>'
+}
+range(8).forEach(i=>el('Token').add(new Option('T'+i,i)))
+steps.forEach((name,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' '+name;b.onclick=()=>go(i);el('Steps').append(b)})
+for(const id of ['Route','K','Base'])el(id).onchange=()=>update()
+el('Token').onchange=()=>update(false)
+el('Routes').onclick=e=>{const b=e.target.closest('button');if(b){el('Token').value=b.dataset.row;update(false);el('Steps').scrollIntoView()}}
+el('Reset').onclick=()=>{for(const id of ['Route','K','Base','Token','Dim','Chunks','Speed'])el(id).selectedIndex=['Dim','Chunks','Speed'].includes(id)?1:0;update();timeline()}
+el('Dim').onchange=totals;el('Chunks').onchange=timeline
+el('Prev').onclick=()=>go(Math.ceil(t)-1);el('Next').onclick=()=>go(Math.floor(t)+1);el('Zero').onclick=()=>go(0);el('Play').onclick=toggle;el('Seek').oninput=e=>go(+e.target.value)
+return {init(){update();timeline()},pause,make,packets,traffic}
+})()
+
 function load(){
 const lab=location.hash==='#attention'
-attention.pause();shots.pause();stop()
+expertLab.pause();attention.pause();shots.pause();stop()
 const showShots=location.hash==='#allreduce'
-$('#shots').hidden=!showShots;$('#att').hidden=!lab;$('#general').hidden=lab||showShots
+$('#shots').hidden=!showShots;$('#att').hidden=!lab;$('#general').hidden=lab||showShots||location.hash==='#expert'
+$('#experts').hidden=location.hash!=='#expert'
+if(!$('#experts').hidden){
+ $('#mobile').value='expert'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#expert'))
+ expertLab.init();window.scrollTo(0,0);return
+}
 if(showShots){
  $('#mobile').value='allreduce'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#allreduce'))
@@ -610,6 +850,7 @@ $('#algo').replaceChildren(...algs.map(v=>new Option(modes[v][0],v,false,v===mod
 $('#algo').onchange=e=>choose(e.target.value)
 $('.options').replaceChildren(...algs.map(v=>{let b=document.createElement('button');b.textContent=modes[v][0];b.className=v===mode?'sel':'';b.onclick=()=>choose(v);return b}))
 $('#seek').max=steps.length
+$('#eLink').hidden=!['aa','ep'].includes(key)
 $('#shotLink').hidden=!['ar','rs','rd'].includes(key)
 $('#tokenLink').hidden=!['aa','ag','cp'].includes(key)
 showLesson()
@@ -689,7 +930,7 @@ function tick(now){if(running){progress+=Math.min(80,now-last)*parseFloat($('#sp
 if(progress>=1){progress=0;t++;if(t===steps.length)stop();render()}else move(Math.min(1,progress*1.16))}if(running)raf=requestAnimationFrame(tick)}
 $('#play').onclick=toggle;$('#reset').onclick=()=>jump(0);$('#prev').onclick=()=>jump(t-1);$('#next').onclick=()=>jump(t+1);$('#seek').oninput=e=>jump(+e.target.value)
 $('#target').onclick=()=>{stop();goal=!goal;render()}
-onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
+onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
 function timeline(){
 let b=+$('#chunks').value,m=+$('#ms').value,c=12/b,d=m/b+.2,finish=0,base=12+m+.2*b
 $('#val').textContent=m+' ms'
