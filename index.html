@@ -112,9 +112,108 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 #eQueue .chosen{background:var(--mint);color:#101723}
 #eQueue small{min-width:26px}
 @media(max-width:850px){#eQueue{grid-template-columns:1fr}#eDemo{display:flex;flex-direction:column}#experts .epControls{display:contents}#experts .player{order:-1;border-radius:9px;margin-bottom:10px}#eSteps{scroll-margin-top:96px}}
+#pipeline{overflow-wrap:anywhere;--sky:#90baff;--amber:#ffc281}
+#pipeline article{margin-top:14px}
+#pipeline label{display:grid;gap:4px;font-size:12px;color:#afbed3}
+#pipeline select{color:#f0f4fb;font-size:14px;height:37px}
+#pSizeOpts{margin-top:10px}
+#pSummary{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:#c1cde0}
+#pipeline b{color:var(--mint)}
+#pPlayer{background:radial-gradient(ellipse at 50% 0%,#1b293e,transparent 65%),#101621}
+#pDiagram{padding:18px}
+#pPlay{background:var(--mint);color:#101923;padding:8px 18px;font-weight:600}
+#pCount{font:13px monospace}
+#pipeline .player{border-bottom:1px solid var(--line)}
+#pStory h2,#pDetail h2{margin-bottom:6px}
+.pTopics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pTopics h3{font-size:15px;color:var(--sky)}
+#pDiagram svg{display:block;width:100%;max-height:220px;margin:auto}
+.pScroll{overflow-x:auto;padding-bottom:6px}
+.pSlots{display:grid;gap:4px;align-items:stretch;font:12px monospace}
+.pSlots>*{display:grid;place-items:center}
+.pSlots button{padding:5px 0;border:0;border-radius:4px;font:12px monospace;background:#1b2536;color:#91a3be}
+.pSlots .now{outline:1px solid #ecf9ff;outline-offset:-1px}
+.pSlots span{border-radius:4px;min-height:32px}
+.pSlots span.idle{color:#556782;background:#1a2331}
+.pSlots .lbl{justify-content:start;white-space:nowrap;color:#b9c9e2}
+.pLegend{margin:9px 0 12px;font-size:12px;color:#abbad2}
+.pWire{display:grid;grid-template-columns:1fr minmax(140px,1.1fr) 1fr;gap:8px;align-items:center;text-align:center}
+.pWire>div,.pWire>button{font-size:13px;padding:9px 4px;border-radius:6px}
+.pWire>button{min-height:40px;overflow-wrap:anywhere}
+.pWire .sender,.pWire .receiver{background:#1b2535;color:#b8c5dc}
+.pWire .done{color:#82d6be}.pWire .current{background:#184038;color:#91ffe1}
+.pWire .bad{background:#492733;color:#ffbbba}
+#pDiagram .pArrow{position:relative;height:40px;background:#141d2b;border:1px solid #354761;display:grid;place-items:center;overflow:hidden}
+.pArrow i{position:absolute;bottom:2px;height:4px;left:0;background:var(--mint);width:100%;transform-origin:left}
+#pDetail code{font:13px/1.8 monospace;color:#aacbff;white-space:pre-wrap}
+#pDetail .callout{border-left:3px solid var(--mint);padding-left:12px;margin:10px 0}
+#pLink{display:block;color:#9ec7ff;background:#172538;padding:12px;margin:0 0 14px;border-radius:8px}
+#pipeline .pMore{margin-top:12px;color:var(--mint)}
+@media(max-width:820px){.pTopics{grid-template-columns:1fr;gap:5px}#pTabs button{font-size:12px;padding:8px 6px}#pTabs{gap:5px}#pDiagram{padding:10px}.pWire{gap:4px;grid-template-columns:1fr 1fr 1fr}.pWire>div,.pWire>button{font-size:11px;padding:5px 2px}#pipeline .player input{flex-basis:100%;order:6}#pipeline .player button{padding:6px}#pipeline .player{gap:6px}#pipeline .end{margin-left:0}#pipeline #pSpeed{font-size:12px}#pipeline .pad{padding:13px}}
+#pFlow{overflow-x:auto}
+#pDiagram .pArrow.current{border-color:#64ecc6;background:#173733}
+#pDiagram .pArrow.current.bad{border-color:#ffa3a3;background:#442934}
+#pWireState{margin:14px 0 0;padding:10px 12px;background:#1e293a;border-radius:8px;color:#d4e4f8}
+#pWireState .row{justify-content:space-between}
+#pWireState strong{font-size:14px;color:#8ab4ff}
+#pWireState small{font-size:12px}
+#pWireState .route{height:4px;background:#35445a;margin:9px 0;border-radius:4px;position:relative}
+#pWireState .route i{position:absolute;top:-3px;left:0;background:#64ecc6;width:15px;height:10px;border-radius:3px}
+.pWire {row-gap:4px}
+.pWire>div,.pWire>button{padding:5px 3px}
+.pWire>button,#pDiagram .pArrow{min-height:32px;height:auto}
+@media(max-width:700px){#pFlow svg{min-width:460px}#pFlow.small svg{min-width:270px}#pStripe svg{min-width:395px}#pStripe{overflow:auto}}
+
+#pStripe svg{max-height:420px}#pFlow svg{max-height:175px}
 </style>
 <header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#64ecc6" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2 30 10 16 18 2 10Z" fill="#64ecc62a"/><path d="M2 17 16 25 30 17M2 24 16 32 30 24"/></svg><strong>通信实验室</strong><small>LLM COMM LAB</small><select class="end" id="mobile" aria-label="选择算子"></select><button class="end" onclick="$('#help').showModal()">读图指南</button></header>
-<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a></nav><main><section id="experts" hidden>
+<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a><a href="#pipeline">⇥　PP 流水线</a></nav><main><section id="pipeline" hidden>
+<div class="row wraprow"><h1>PP 流水线并行 <span>从模型分段到跨卡收发</span></h1><a class="end" href="#pp">基础 Send / Recv ↗</a></div>
+<p style="margin:8px 0 16px">把 8 层模型分成几段，每段持有自己的权重和 KV Cache。段内连续算，跨段才交接。先跟踪微批 A，再把一次交接拆开看。</p>
+<div class="row wraprow" id="pTabs"><button>① 微批怎么跑</button><button>② 一次收发的协议</button><button>③ PP × TP 优化</button></div>
+<article class="pad">
+<div id="pPipeOpts" class="row wraprow">
+<label>流水段数<select id="pStages"><option>2</option><option selected>4</option></select></label>
+<label>独立微批<select id="pBatches"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+<label>推理过程<select id="pPass"><option>Prefill → Decode</option><option>只看一次前向</option></select></label>
+<label>调度<select id="pSchedule"><option>流水执行</option><option>逐批串行</option></select></label>
+</div>
+<div id="pWireOpts" class="row wraprow" hidden>
+<label>框架<select id="pBackend"><option>SGLang</option><option>vLLM</option></select></label>
+<label>交接场景<select id="pCase"><option>正常交接</option><option>output 先到</option><option>接收元素数不符</option><option>两端都等接收</option></select></label>
+</div>
+<div id="pTpOpts" class="row wraprow" hidden>
+<label>每段 TP<select id="pTp"><option>2</option><option selected>4</option><option>8</option></select></label>
+<label>边界激活<select id="pCopy"><option>各卡有完整副本</option><option>已按 TP 分片</option></select></label>
+</div>
+<div id="pSizeOpts" class="row wraprow" hidden>
+<label>Token 行数<select id="pRows"><option>1</option><option selected>128</option><option>4096</option></select></label>
+<label>Hidden size<select id="pHidden"><option>4096</option><option selected>8192</option></select></label>
+<label id="pResLabel">张量字典<select id="pRes"><option>hidden_states + residual</option><option>仅 hidden_states</option></select></label>
+</div>
+<div id="pSummary"></div></article>
+<article id="pPlayer">
+<div id="pDiagram"></div>
+<div class="row player wraprow">
+<button id="pZero" title="回到开头">↺</button><button id="pPrev">上一步</button><button id="pPlay">播放</button><button id="pNext">下一步</button><input type="range" id="pSeek" min="0" step=".001" aria-label="播放进度"><span id="pCount"></span><select id="pSpeed" aria-label="速度"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
+</div>
+<div class="pad" id="pStory" aria-live="polite"></div>
+</article>
+<article class="pad" id="pDetail"></article>
+<article class="pad"><h2>说到 PP 的「协议」，可以分三层理解</h2>
+<div class="pTopics">
+<div><h3>调度顺序</h3><p>当前轮到哪个微批？要等激活还是上轮输出？各段维护一致的请求与批次状态。微批 A、B 是动画标签，实际对齐可依赖调度顺序。</p></div>
+<div><h3>消息格式</h3><p>传的是请求信息、激活还是采样结果？张量名、形状、类型与顺序决定接收方如何分配和填充缓冲区。框架可以自己定义这套约定。</p></div>
+<div><h3>底层传输</h3><p>GPU 张量可经 PyTorch 分布式接口交给 NCCL 等后端。NCCL 的 Send / Recv 需要对端、元素数和类型匹配。Simple、LL、LL128 是 NCCL 的传输协议，具体可用性取决于操作和平台。</p></div>
+</div>
+<details><summary>对照 SGLang 和 vLLM 源码</summary>
+<p>SGLang 的 scheduler_pp_mixin.py 中，event_loop_pp 组织请求、微批、激活和结果。_pp_send_proxy_to_next_stage 与 _pp_recv_typed_dict 处理消息类型，_pp_send_output_to_next_stage 负责传回结果。张量字典由 distributed/parallel_state.py 的 send_tensor_dict 和 recv_tensor_dict 处理。部分批次可以跳过输出通信。</p>
+<p>vLLM 的 v1/worker/gpu_worker.py 中，非首段发起 irecv_tensor_dict，AsyncIntermediateTensors 在访问 tensors 时等待通信并完成后处理。非末段可通过 isend_tensor_dict 发出结果。v1/worker/gpu/pp_utils.py 中另有从末段广播采样结果的路径。</p>
+<p>示例参考两个框架的具体 CUDA 实现。模型、后端和版本会改变消息内容、收发顺序及返回路径。这里只展示推理，训练的反向梯度与 1F1B 调度另有依赖。</p></details>
+</article>
+<footer>延伸阅读　<a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/p2p.html">NCCL 点对点通信 ↗</a><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html#nccl-proto">NCCL 协议 ↗</a><a href="https://github.com/sgl-project/sglang">SGLang ↗</a><a href="https://github.com/vllm-project/vllm">vLLM ↗</a><a href="#ag">AllGather ↗</a></footer>
+</section>
+<section id="experts" hidden>
 <div class="row wraprow"><h1>EP 专家并行 <span>一个 token 的往返</span></h1><a href="#ep" class="end">基础拓扑 ↗</a></div>
 <p class="epIntro">把 8 个专家的权重分到 4 张 GPU，每卡常驻两个专家。路由器为每个 token 选专家。跨卡搬运的是隐藏向量和结果，专家权重留在原地。</p>
 <article class="pad">
@@ -210,7 +309,7 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 <footer>示例固定为双卡、单序列、标准多头自注意力，Q、K、V 各有 4 个 Head。省略批次维，形状均按 [Token, Head, 维度] 书写。<br>教学推演参考 <a href="https://arxiv.org/abs/2309.14509">DeepSpeed Ulysses ↗</a>具体模型可采用其他布局或融合实现。<a href="#ag">查看 AllGather 实现</a><a href="#aa">查看 AllToAll 实现</a></footer>
 </section>
 <section id="general">
-<div class="row wraprow"><h1></h1><div class="end row"><small>GPU</small><div class="switch row" id="size"></div></div></div><p id="desc"></p><div id="context"></div><a id="eLink" href="#expert">◈　跟踪一个 token 的完整路径，比较 EP 分发与合并优化 →</a><a href="#allreduce" id="shotLink">⇄　对比 OneShot、TwoShot、Ring 和框架选择 →</a><a id="tokenLink" href="#attention">▦　用 Token × Head 看懂 AllGather 和 AllToAll　→</a>
+<div class="row wraprow"><h1></h1><div class="end row"><small>GPU</small><div class="switch row" id="size"></div></div></div><p id="desc"></p><div id="context"></div><a href="#pipeline" id="pLink">⇥　查看完整 PP 流水线、收发协议和 PP × TP 优化 →</a><a id="eLink" href="#expert">◈　跟踪一个 token 的完整路径，比较 EP 分发与合并优化 →</a><a href="#allreduce" id="shotLink">⇄　对比 OneShot、TwoShot、Ring 和框架选择 →</a><a id="tokenLink" href="#attention">▦　用 Token × Head 看懂 AllGather 和 AllToAll　→</a>
 <div class="grid"><article class="stage"><div class="row bar"><i class="dot"></i><h2>通信拓扑</h2><select id="algo" class="end" aria-label="算法"></select></div><div class="row" style="padding:0 18px"><select id="focus" aria-label="聚焦通信" style="font-size:12px"></select><small id="focusNote"></small></div><div id="scene"></div><div style="padding:0 20px 15px"><b id="method"></b><p id="pick"></p></div>
 <div class="row player"><button id="reset" title="重置"></button><button id="prev" title="上一步"></button><button id="play" title="播放"></button><button id="next" title="下一步"></button><input type="range" id="seek" min="0" value="0" aria-label="已完成轮数"><span id="count" class="mono"></span><select id="speed" aria-label="速度"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div></article>
 <aside><article class="pad"><div id="story" aria-live="polite"></div><div class="row rule"><h2 id="mtitle">显存状态</h2><button id="target" class="end plain"></button></div><div class="matrix"></div><p id="hint"></p><div class="rule"><div class="row"><h2>传输明细</h2><button class="plain end" onclick="$('#detail').showModal()">全部记录 ↗</button></div><div id="sample"></div></div></article></aside></div>
@@ -320,6 +419,7 @@ $('#mobile').add(new Option(o[0],k))})
 $('#mobile').add(new Option('Token × Head','attention'))
 $('#mobile').add(new Option('AllReduce 对比','allreduce'))
 $('#mobile').add(new Option('EP 专家并行','expert'))
+$('#mobile').add(new Option('PP 流水线','pipeline'))
 $('#mobile').onchange=e=>location.hash=e.target.value
 const choose=(v)=>{mode=v;init();$('.stage').scrollIntoView({block:'start'})}
 const attention=(()=>{
@@ -751,12 +851,217 @@ el('Prev').onclick=()=>go(Math.ceil(t)-1);el('Next').onclick=()=>go(Math.floor(t
 return {init(){update();timeline()},pause,make,packets,traffic}
 })()
 
+const ppLab=(()=>{
+ const el=id=>$('#p'+id),seq=n=>Array.from({length:n},(_,i)=>i),val=id=>+el(id).value,choice=id=>el(id).selectedIndex
+ const sky='#90baff',mint='#64ecc6',gold='#ffc281',violet='#c7a5ff',pal=[mint,sky,gold,violet,'#ff99b6','#82deff','#e5d879','#a2db84']
+ const bytes=x=>x>=1048576?x/1048576+' MiB':x/1024+' KiB'
+ const label=(x,y,v,c='#c6d5eb',size=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" fill="'+c+'">'+v+'</text>'
+ const rect=(x,y,w,h,c,edge='#36465d')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+c+'" stroke="'+edge+'"/>'
+ const svg=(w,h,body)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="流水段之间的消息传递" text-anchor="middle" font-family="ui-monospace,monospace">'+body+'</svg>'
+ let tab=0,time=0,limit=0,playing=false,raf,prev,cache=-1,draw,animate
+ const name=j=>'ABCDEFGH'[j.id]+(j.round?'₂':'₁')
+ function plan(p,m,twice,serial){
+  const tasks=[]
+  let cursor=0
+  for(let round=0;round<=(twice?1:0);round++)for(let id=0;id<m;id++){
+   const ready=round?tasks[id].start+p+1:0
+   const start=Math.max(ready,cursor)
+   tasks.push({id,round,start})
+   cursor=start+(serial?p:1)
+  }
+  return tasks
+ }
+ function pipe(){
+  const p=val('Stages'),m=val('Batches'),twice=!choice('Pass'),serial=choice('Schedule')
+  const jobs=plan(p,m,twice,serial),end=jobs.at(-1).start+p,track=seq(p).map(i=>seq(end).map(slot=>jobs.find(j=>j.start+i===slot)))
+  const ret=seq(end).map(slot=>twice&&jobs.find(j=>!j.round&&j.start+p===slot))
+  const layers=i=>'L'+i*(8/p)+'–'+((i+1)*8/p-1),util=(100*jobs.length/end).toFixed(1)
+  limit=end
+  el('Summary').innerHTML='PP'+p+' · 每段 '+8/p+' 层　<b>'+end+' 个时隙</b>　计算槽利用率 <b>'+util+'%</b>　首批经过 '+p+' 段才出首个 token。'
+  let grid='<div class="pSlots" style="grid-template-columns:68px repeat('+end+',minmax(29px,1fr));min-width:'+(72+end*33)+'px"><div class="lbl">时隙</div>'
+  grid+=seq(end).map(k=>'<button data-tick="'+k+'">'+(k+1)+'</button>').join('')
+  for(const [i,line] of [...track,...(twice?[ret]:[])].entries()){
+   grid+='<div class="lbl">'+(i===p?'结果回传':'S'+i+' '+layers(i))+'</div>'
+   grid+=line.map((job,k)=>'<span data-col="'+k+'" '+(job?'style="color:'+(job.round?pal[job.id]:'#101820')+';background:'+(job.round?'#212d43':pal[job.id])+';border:1px solid '+pal[job.id]+'"':'class="idle"')+'>'+(job?(i===p?'↩'+name(job)[0]:name(job)):'·')+'</span>').join('')
+  }
+  const bottom='<div class="pLegend">实心 A₁ = A 的 Prefill　'+(twice?'描边 A₂ = A 的 Decode　↩ = 结果返回首段　':'')+'· = 空闲。点时隙编号跳转。</div><div class="pScroll">'+grid+'</div></div>'
+  el('Diagram').innerHTML='<div id="pFlow" class="'+(p===2?'small':'')+'"></div>'+bottom
+  el('Detail').innerHTML='<h2>微批 A 为什么不能紧跟着算下一个 token？</h2><p>A₁ 是一组独立请求的提示词。首段先做 embedding，末段完成最终归一化、输出投影和采样。只有拿到采样出的 token ID 才能构造 A₂。等待期间可以先运行微批 B。各段保留自己负责层的 KV，下一步直接复用。</p><div class="callout">每次前向只跨 '+(p-1)+' 个段边界。层 0 → 层 1 始终在 S0 内。第一次跨段是层 '+(8/p-1)+' → 层 '+(8/p)+'。<br>单次等长前向的流水时隙数 = 微批数 + 段数 − 1。本例统计首段开始到最后一次采样，利用率 = 忙碌的段时隙数 ÷ 全部段时隙数。</div><p>假设每段等时，边界传输包含在时隙内，首轮采样结果回传另占一格，可与前向并行。第二次采样后停止。真实 Prefill 与 Decode 耗时通常不同，这个百分比不等于 GPU 实测利用率。</p><button class="pMore" data-tab="1">拆开看 S0 → S1 传了什么 →</button>'
+  draw=k=>{
+   const finished=k===end,slot=Math.min(k,end-1),w=p*192-46,pos=i=>73+i*192
+   let art='',arrows='',active=[]
+   for(let i=0;i<p;i++){
+    const j=finished?null:track[i][slot],x=pos(i),c=j?pal[j.id]:'#647892'
+    if(j)active.push('S'+i+' 算 '+name(j))
+    art+=rect(x-70,10,140,102,'#192537',c)+label(x,33,'S'+i+' · GPU '+i,c,15)+label(x,55,layers(i),'#cdd8ed',15)+rect(x-59,66,118,34,j?c:'#243044')+label(x,88,j?name(j)+(j.round?' Decode':' Prefill'):finished?'已结束':'空闲',j?'#0e1b25':'#94a1b3',15)
+    if(i<p-1){
+     art+=label(x+96,58,'→',j?c:'#425064',25)
+     if(j)arrows+='<g class="pMove" data-start="'+(x+80)+'" data-delta="32" data-y="85">'+rect(-16,-11,32,22,c)+label(0,5,name(j),'#102131',14)+'</g>'
+    }
+   }
+   const back=!finished&&ret[slot]
+   if(twice){
+    art+='<path d="M'+pos(p-1)+' 115v32H'+pos(0)+'v-28" fill="none" stroke="'+(back?gold:'#415065')+'" stroke-width="2" stroke-dasharray="6 4"/>'+label(w/2,137,back?'↩ '+name(back)[0]+' · token ID':'末段 → 首段 · 采样结果',back?gold:'#96a5bb',14)+label(pos(0),124,'▲',back?gold:'#415065',12)
+    if(back)arrows+='<g class="pMove" data-start="'+pos(p-1)+'" data-delta="'+(pos(0)-pos(p-1))+'" data-y="147">'+rect(-14,-10,28,20,gold)+label(0,5,name(back)[0],'#111d2b')+'</g>'
+   }
+   el('Flow').innerHTML=svg(w,twice?169:125,art+arrows)
+   el('Diagram').querySelectorAll('[data-tick],[data-col]').forEach(b=>b.classList.toggle('now',!finished&&+(b.dataset.tick??b.dataset.col)===slot))
+   const scroll=el('Diagram').querySelector('.pScroll'),cell=scroll.querySelector('button.now')
+   if(cell){const dx=cell.getBoundingClientRect().right-scroll.getBoundingClientRect().right;if(dx>0)scroll.scrollLeft+=dx+12;else if(cell.getBoundingClientRect().left<scroll.getBoundingClientRect().left)scroll.scrollLeft=0}
+   const tail=track[p-1][slot]
+   el('Story').innerHTML='<h2>'+(finished?'完成 '+jobs.length+' 次微批前向':'时隙 '+(slot+1)+'　'+(active.join('，')||'各段等待'))+'</h2><p>'+(finished?'所有微批已在末段完成采样。改变微批数，比较中间有多少空闲格。':(back?'末段把 '+name(back)[0]+' 的采样结果传回首段，下一时隙起可安排它的 Decode。':'')+(tail?name(tail)+' 本时隙在末段采样。':'')+(active.length<p?'空闲格叫流水线气泡。有的段在等输入，有的已算完。':'当前所有段都在处理不同微批。'))+'</p>'
+  }
+  animate=f=>el('Flow').querySelectorAll('.pMove').forEach(o=>o.setAttribute('transform','translate('+(+o.dataset.start+Math.max(0,(f-.32)/.68)*o.dataset.delta)+' '+o.dataset.y+')'))
+ }
+ function wire(){
+  const sg=!choice('Backend'),scenario=choice('Case'),n=val('Rows'),h=val('Hidden'),size=2*n*h,extra=!choice('Res'),keys=extra?['hidden_states','residual']:['hidden_states']
+  const shape='['+n+', '+h+']',outOfOrder=scenario===1,mismatch=scenario===2,dead=scenario===3
+  const msgs=[]
+  const add=(from,what,to,why,bad=false)=>msgs.push({from,what,to,why,bad})
+  add('S0 · 微批 A','调度对齐','S1 · 等待 A',sg?'请求信息可先通过 CPU 组转发。各段按约定的微批顺序执行，这里 S1 准备接收 A 的 proxy。':'调度信息决定这次前向的请求与行数。非首段将在执行当前模型之前接收中间张量。')
+  if(dead){
+   add('等待 S1','双方均未发送','等待 S0','假设两端都先阻塞等待对方，且没有先提交匹配的发送。即使网络正常也无法推进。可提前提交匹配的非阻塞收发，再等待完成。',true)
+  }else{
+   if(outOfOrder){
+    add('转发上轮 B','output · B','先收到 B 的结果','假设本段仍在等 A 的 proxy。这里展示上一轮采样结果经首段继续向后传的场景。output 的张量字典先完整接收，不能把它当作激活。')
+    add('继续发送 A','类型分流','暂存 output','S1 读取 __msg_type__，发现当前需要 proxy，把 output 字典和接收事件放进对应队列，再继续等。这里按消息类型分流，批次顺序仍靠调度保证。')
+   }
+   add('序列化元数据','CPU · 长度','准备字节缓冲区','先发送一个 int64，表示序列化元数据占多少字节。它不包含 GPU 激活的字节数。')
+   add('发送字典描述','CPU · 元数据','恢复字段顺序','接收方知道每个字段的名字、device、dtype 和 size。'+(sg?'本例还包含 __msg_type__ = proxy。':'本例是 vLLM 的中间张量字典路径。'))
+   add('等待计算就绪','准备缓冲区','分配 '+keys.length+' 个张量','按元数据在接收设备分配 '+shape+' 的 BF16 张量。示例 TP=1，双方必须按相同顺序收发。元数据只描述张量，实际数值还没到。')
+   for(const key of keys){
+    add('isend · '+key,bytes(size)+' · GPU',mismatch?'irecv · '+n*h/2+' 元素':'irecv · '+key,mismatch?'发送 '+n*h+' 个 BF16 元素，接收只准备了一半。双方必须匹配数量与类型，错误可能表现为报错、等待或数据异常。这里主动停下演示。':'这一条传 '+n+' × '+h+' × 2 B = '+bytes(size)+'。提交异步发送后仍要保留发送缓冲，直到通信完成。',mismatch)
+    if(mismatch)break
+   }
+   if(!mismatch){
+    add('确认发送完成','完成依赖','允许读取 A',sg?'收端等待接收完成，再通过流事件建立前向依赖。收到预期类型 proxy 后才能把中间张量交给模型。':'AsyncIntermediateTensors 在访问 tensors 时等待通信句柄，再执行需要的后处理。')
+    add('可处理下一批','本地计算','S1 开始前向','S1 从自己负责的第一层继续。它使用自己的层权重与 KV Cache，收到的激活只属于当前批次。')
+    if(outOfOrder)add('无需重发','读取暂存结果','处理 output · B','需要 B 的输出时先查 output 队列，取回先前保存的结果和接收事件。消息没有丢，也无需再走网络。')
+   }
+  }
+  limit=msgs.length
+  el('Summary').innerHTML='S0 → S1 · TP1 · BF16 '+shape+'　正常一次交接 <b>'+bytes(size*keys.length)+'</b> 激活数据，不含控制信息和回传结果。'
+  el('Diagram').innerHTML='<div class="pWire"><b>发送段 S0</b><b>逻辑动作</b><b>接收段 S1</b>'+msgs.map((a,i)=>'<div class="sender">'+a.from+'</div><button class="pArrow" data-tick="'+i+'">'+a.what+'<i></i></button><div class="receiver">'+a.to+'</div>').join('')+'</div>'
+  el('Diagram').insertAdjacentHTML('beforeend','<div id="pWireState"></div>')
+  el('Detail').innerHTML='<h2>把一次交接拆成两部分</h2><div class="pTopics"><div><h3>① CPU 侧描述</h3><code>'+(sg?'__msg_type__ = proxy<br>':'')+keys.map(k=>k+'<br>cuda · BF16 '+shape).join('<br>')+'</code></div><div><h3>② GPU 侧内容</h3><p>'+keys.map((k,i)=>(i+1)+'. '+k+' · '+bytes(size)).join('<br>')+'</p><small>实际字段随模型变化。残差可能单独传，也可能已合入隐藏状态。</small></div><div><h3>生成后怎样回传？</h3><p>'+(sg?'末段可把 next_token_ids 等放入 output 发回首段，首段再向后传递，供其他段更新状态。':'部分执行路径从 PP 末段向其他段广播已采样的 token。不能据此假设所有模式都用同一路径。')+'</p></div></div><p class="rule">上图按因果依赖展示，允许实际传输重叠。字段名、shape 和微批语义由框架维护。即便元素数量相等，两个同形状张量发反了，底层通信也可能成功，模型却读错内容。</p><button class="pMore" data-tab="2">如果两段内部还有 TP 呢？ →</button>'
+  draw=k=>{
+   const i=Math.min(k,limit-1),a=msgs[i]
+   el('Diagram').querySelectorAll('.pWire>*').forEach((b,j)=>{
+    if(j<3)return
+    const r=Math.floor(j/3)-1
+    b.classList.toggle('current',i===r);b.classList.toggle('bad',i===r&&a.bad);b.classList.toggle('done',r<i)
+   })
+   const crossing=/长度|元数据|GPU|output · B/.test(a.what)&&!a.bad
+   const queued=outOfOrder&&i>=2&&k<limit
+   el('WireState').innerHTML='<div class="row wraprow"><strong>S0　'+a.from+'</strong><b>'+(a.bad?'未匹配':crossing?'→　'+a.what+'　→':a.what)+'</b><strong>S1　'+a.to+'</strong></div>'+(crossing?'<div class="route"><i></i></div>':'')+'<small>'+(queued?'暂存队列　output · B　｜　等待处理上轮结果':outOfOrder&&k===limit?'暂存队列已清空':a.bad?'模拟已停止。切换到正常交接，比较两边的动作。':'当前微批 A　·　'+(sg?'proxy 传激活，output 传结果':'中间张量按字典顺序收发'))+'</small>'
+   el('Story').innerHTML='<h2>'+(a.bad?'模拟阻塞 · ':k===limit?'完成 · ':'')+a.what+'</h2><p>'+a.why+'</p>'
+  }
+  animate=(f,k)=>{
+   const dot=el('WireState').querySelector('i')
+   if(dot)dot.style.left='calc('+f*100+'% - '+15*f+'px)'
+   el('Diagram').querySelectorAll('.pArrow i').forEach((bar,i)=>bar.style.transform='scaleX('+(msgs[i].bad?0:i<k?1:i===k?f:0)+')')
+  }
+ }
+ function tp(){
+  const p=val('Tp'),size=2*val('Rows')*val('Hidden'),split=choice('Copy'),piece=size/p
+  limit=3
+  el('Summary').innerHTML='PP2 × TP'+p+' · 共 '+2*p+' 张卡　一个完整 BF16 张量 <b>'+bytes(size)+'</b>，每片 '+bytes(piece)+'。仅计算 hidden_states。'
+  const h=48*p+52
+  el('Diagram').innerHTML='<div id="pStripe"></div><div class="pLegend">每种颜色代表一个不同分片。横向是跨段点对点传输，接收段内部的交换用纵向连线表示。</div>'
+  const art=(stage,f)=>{
+   let body=label(87,20,'S0 · 发送段',sky,15)+label(245,20,'跨段 P2P',gold,14)+label(404,20,'S1 · 接收段',mint,15)
+   const chip=(x,y,j,w)=>rect(x,y,w,26,pal[j],'none')+(w>16?label(x+w/2,y+18,'ABCDEFGH'[j],'#101721',12):'')
+   const rowY=i=>43+48*i
+   const tx=stage===0?0:stage===1?f:1
+   for(let i=0;i<p;i++){
+    const y=rowY(i),width=144/p
+    body+=label(16,y+18,'r'+i,'#c7d4e4',12)+rect(32,y-2,146,30,'#1a2334')+rect(314,y-2,146,30,'#1a2334')
+    for(let j=0;j<p;j++){
+     if(!split||i===j)body+=chip(33+j*width,y,j,width-1)
+     if(stage>=2&&i===j||stage===3&&!split)body+=chip(315+j*width,y,j,width-1)
+    }
+    body+=label(246,y+5,bytes(piece),gold,12)+label(245,y+27,'─────────→','#698299',14)
+    if(stage<=1)body+=chip(181+tx*104,y+9,i,27)
+   }
+   if(!split&&stage===2){
+    body+='<path d="M471 56 V'+(rowY(p-1)+13)+'" stroke="#64ecc6" stroke-width="2" stroke-dasharray="4 5"/>'
+    for(let j=0;j<p;j++){
+     const y=rowY(j)+13,z=rowY((j+1)%p)+13
+     body+='<circle cx="471" cy="'+(y+(z-y)*f)+'" r="6" fill="'+pal[j]+'"/>'
+    }
+   }
+   el('Stripe').innerHTML=svg(488,h,body)
+  }
+  draw=k=>{
+   const desc=split?[
+    '发送端各卡本来就只持有 1/'+p+'。目标段也沿用相同的分片布局。',
+    '每个 TP rank 把现有分片直接发给下一段相同编号的 rank。再把每个分片切一次会丢失数据。',
+    '接收端保留分片。如果下一层能直接处理分片，本例不需要 AllGather。',
+    '总跨段流量为 '+bytes(size)+'。如果下一层需要完整张量，还要另做收集。'
+   ]:[
+    '每张 TP 卡持有同一份完整激活。直接让每对卡都发全量，边界上会传 '+p+' 份相同数据。',
+    '每张卡只取不同的 1/'+p+'，跨段发送给对应的 TP rank。所有链路合起来刚好传一份完整激活。',
+    '接收段先得到互补的分片，再在段内执行 AllGather。竖线只表示集合通信，不限定物理拓扑。',
+    '接收段每张卡都恢复了完整输入。跨段少传 '+bytes((p-1)*size)+'，代价是一次接收段内部的 AllGather。'
+   ]
+   el('Story').innerHTML='<h2>'+['确认布局','发送分片',split?'保留原布局':'接收段 AllGather','交接完成'][k]+'</h2><p>'+desc[k]+'</p>'
+  }
+  animate=(f,k)=>art(k,f)
+  el('Detail').innerHTML='<h2>一次边界交接的流量</h2><div class="pTopics"><div><h3>直接跨段发送</h3><b>'+p+' × '+bytes(split?piece:size)+' = '+bytes(split?size:p*size)+'</b></div><div><h3>每对卡只发一片</h3><b>'+p+' × '+bytes(piece)+' = '+bytes(size)+'</b></div><div><h3>接收段内全组发送量</h3><b>'+(split?'0 B（继续分片）':bytes((p-1)*size)+'（等分 Ring）')+'</b></div></div><p class="rule">完整副本场景把一部分流量从跨段链路移到接收段内部。当两段跨机器、段内互联更快时可能获益。若链路相同，增加同步可能抵消收益。这里没有计入元数据和协议开销。</p><p>两个框架的张量字典路径都支持分片发送后再收集。要保证发送前各卡数据布局正确、分片覆盖完整张量、双方使用相同约定。vLLM 的部分路径还会针对序列并行中的 residual 单独决定是否收集。</p>'
+ }
+ function pause(){cancelAnimationFrame(raf);playing=false}
+ function paint(){
+  const k=Math.floor(time),f=time-k
+  if(k!==cache){cache=k;draw(k)}
+  animate(f,k)
+  el('Seek').value=time;el('Prev').disabled=time===0;el('Next').disabled=time===limit
+  const title=playing?'暂停':time===limit?'重播':time>0?'继续':'播放'
+  if(el('Play').textContent!==title)el('Play').textContent=title
+  el('Count').textContent=Math.min(k+1,tab===2?4:limit)+' / '+(tab===2?4:limit)
+ }
+ function go(v){pause();time=Math.max(0,Math.min(limit,v));paint()}
+ function toggle(){
+  if(playing){pause();paint();return}
+  if(time>=limit)time=0
+  playing=true;prev=performance.now();paint()
+  const tick=now=>{
+   time=Math.min(limit,time+Math.max(0,Math.min(90,now-prev))*parseFloat(el('Speed').value)/[1700,2100,2300][tab])
+   prev=now;if(time===limit)pause();paint();if(playing)raf=requestAnimationFrame(tick)
+  }
+  raf=requestAnimationFrame(tick)
+ }
+ function setup(next=tab){
+  tab=next;pause();cache=-1
+  Array.from(el('Tabs').children).forEach((b,i)=>b.classList.toggle('sel',tab===i))
+  ;['Pipe','Wire','Tp'].forEach((name,i)=>el(name+'Opts').hidden=i!==tab)
+  el('SizeOpts').hidden=tab===0;el('ResLabel').hidden=tab!==1
+  el('Case').options[1].disabled=!!choice('Backend')
+  if(choice('Backend')&&choice('Case')===1)el('Case').selectedIndex=0
+  ;[pipe,wire,tp][tab]()
+  el('Seek').max=limit;go(0)
+ }
+ Array.from(el('Tabs').children).forEach((b,i)=>b.onclick=()=>setup(i))
+ document.querySelectorAll('#pipeline label select').forEach(s=>s.onchange=()=>setup())
+ el('Detail').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){setup(+b.dataset.tab);el('Tabs').scrollIntoView()}}
+ el('Diagram').onclick=e=>{const b=e.target.closest('[data-tick]');if(b)go(+b.dataset.tick)}
+ el('Prev').onclick=()=>go(Math.ceil(time)-1);el('Next').onclick=()=>go(Math.floor(time)+1);el('Zero').onclick=()=>go(0)
+ el('Seek').oninput=e=>go(+e.target.value);el('Play').onclick=toggle
+ return {setup,pause,plan}
+})()
+
 function load(){
 const lab=location.hash==='#attention'
-expertLab.pause();attention.pause();shots.pause();stop()
+ppLab.pause();expertLab.pause();attention.pause();shots.pause();stop()
 const showShots=location.hash==='#allreduce'
 $('#shots').hidden=!showShots;$('#att').hidden=!lab;$('#general').hidden=lab||showShots||location.hash==='#expert'
 $('#experts').hidden=location.hash!=='#expert'
+$('#pipeline').hidden=location.hash!=='#pipeline'
+if(!$('#pipeline').hidden){
+ $('#general').hidden=true
+ $('#mobile').value='pipeline'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#pipeline'))
+ ppLab.setup(0);window.scrollTo(0,0);return
+}
 if(!$('#experts').hidden){
  $('#mobile').value='expert'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#expert'))
@@ -850,6 +1155,7 @@ $('#algo').replaceChildren(...algs.map(v=>new Option(modes[v][0],v,false,v===mod
 $('#algo').onchange=e=>choose(e.target.value)
 $('.options').replaceChildren(...algs.map(v=>{let b=document.createElement('button');b.textContent=modes[v][0];b.className=v===mode?'sel':'';b.onclick=()=>choose(v);return b}))
 $('#seek').max=steps.length
+$('#pLink').hidden=key!=='pp'
 $('#eLink').hidden=!['aa','ep'].includes(key)
 $('#shotLink').hidden=!['ar','rs','rd'].includes(key)
 $('#tokenLink').hidden=!['aa','ag','cp'].includes(key)
@@ -930,7 +1236,7 @@ function tick(now){if(running){progress+=Math.min(80,now-last)*parseFloat($('#sp
 if(progress>=1){progress=0;t++;if(t===steps.length)stop();render()}else move(Math.min(1,progress*1.16))}if(running)raf=requestAnimationFrame(tick)}
 $('#play').onclick=toggle;$('#reset').onclick=()=>jump(0);$('#prev').onclick=()=>jump(t-1);$('#next').onclick=()=>jump(t+1);$('#seek').oninput=e=>jump(+e.target.value)
 $('#target').onclick=()=>{stop();goal=!goal;render()}
-onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
+onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#pipeline').hidden){if(e.key==='ArrowRight')$('#pNext').click();if(e.key==='ArrowLeft')$('#pPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#pPlay').click()}return}if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
 function timeline(){
 let b=+$('#chunks').value,m=+$('#ms').value,c=12/b,d=m/b+.2,finish=0,base=12+m+.2*b
 $('#val').textContent=m+' ms'
