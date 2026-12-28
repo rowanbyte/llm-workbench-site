@@ -165,9 +165,113 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 @media(max-width:700px){#pFlow svg{min-width:460px}#pFlow.small svg{min-width:270px}#pStripe svg{min-width:395px}#pStripe{overflow:auto}}
 
 #pStripe svg{max-height:420px}#pFlow svg{max-height:175px}
+#mx{--c0:#83b3ff;--c1:#ffc17d;--c2:#64ecc6;--label:132px;font-variant-numeric:tabular-nums}
+#mx .mxIntro{margin:7px 0 16px}
+.mxTop{padding:13px 20px;border-bottom:1px solid var(--line)}
+.mxBody{padding:17px 20px}
+.mxMeta{color:#9daac1;font-size:12px;margin-left:var(--label);gap:3px}
+#mxMap{display:grid;grid-template-columns:var(--label) repeat(10,minmax(0,1fr));gap:6px 4px;margin:7px 0}
+#mx .mxLab{align-self:center;font-weight:600;font-size:13px;line-height:1.45;color:var(--ink)}
+.mxLab small{display:block;font-size:11px;font-weight:400}
+#mx .mxUnit{position:relative;padding:0;display:grid;place-items:center;align-content:center;gap:0;height:48px;background:#191f2b;color:#92a0b7;border:1px solid #30394b;border-radius:6px;font-size:13px;line-height:1.4}
+#mx .mxUnit:hover,#mx .mxUnit.mxPick{outline:2px solid var(--ink);outline-offset:0}
+#mx .mxDone{background:color-mix(in srgb,var(--ink) 13%,#10141d);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 38%,transparent)}
+#mx .mxLive{background:var(--ink);color:#09121c;border-color:var(--ink);font-weight:700}
+#mx .mxUnit small{font-size:11px;color:inherit}
+.mxTicks{display:flex;gap:2px;width:75%;margin-top:4px}
+.mxTicks i{background:currentColor;opacity:.5;height:4px;border-radius:1px;flex:1}
+#mxNow{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:12px;padding-top:13px;min-height:57px;line-height:1.65}
+#mxNow b{color:var(--mint);white-space:nowrap}
+#mxPlay{background:var(--mint);color:#0b2020;font-weight:650;min-width:82px}
+#mxCount{min-width:55px;text-align:center}
+.mxPair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+#mx h2{font-size:16px}
+#mxToken,#mxFollow{font-size:13px;padding:5px 9px}
+.mxRange{margin:14px 0 8px;color:#dce6fb;font-size:14px;font-weight:600}
+.mxTrack{display:flex;gap:4px;text-align:center;font-size:13px}
+.mxTrack span{flex:1;padding:9px 0;background:#1b2333;border:1px solid #334059;border-radius:6px}
+.mxTrack b{display:block;font-size:16px}
+#mx .mxTrack .hot{color:var(--ink);border-color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,#10141d)}
+#mx .mxBody p{font-size:13px;margin-top:10px}
+.mxFormula{padding:8px 10px;background:#0c121c;border-radius:7px;margin-top:9px;color:var(--mint);font-size:13px;text-align:center}
+#mxTime{display:grid;gap:4px 2px;margin:13px 0}
+#mxTime button{padding:0;min-width:0;border:0;height:25px;font-size:11px;border-radius:3px;color:#99aac1;background:#1b2230}
+#mxTime button.filled{background:var(--ink);color:#101421}
+#mxTime button.current{outline:1px solid white;outline-offset:1px;z-index:1}
+#mxTime button:hover{filter:brightness(1.25)}
+@media(max-width:1120px){#mx{--label:112px}.mxBody{padding:14px}.mxPair{gap:10px}}
+@media(max-width:840px){.mxPair{grid-template-columns:1fr}#mx .player input{order:6;flex-basis:100%}#mxTime button{font-size:0}#mxTime .mxLab{font-size:11px}#mx .mxUnit small{display:none}}
+@media(max-width:650px){
+ #mx{--label:60px}#mx h1 span{display:block;margin:4px 0 0}
+ #mxMap{gap:5px 2px}#mx .mxUnit{font-size:11px;height:39px;border-radius:4px}
+ #mx .mxLab{font-size:11px}#mx .mxLab small{display:none}
+ #mx .mxUnit.mxPick{outline-width:1px}#mx .mxMeta{margin:0;font-size:11px}
+ #mxNow{display:block;font-size:13px;min-height:98px}#mxNow b{display:block}
+ #mx .mxBody,.mxTop{padding:12px 9px}#mx h2{font-size:14px}
+ #mx .player{padding:9px;gap:6px}#mx .player select{margin-left:auto}
+ #mxTime{column-gap:1px}.mxTrack{font-size:12px}#mxMap .mxUnit em{display:none}
+ #mxMap .mxDone:after{content:"";height:3px;width:55%;background:currentColor;border-radius:4px}
+}
+#mxMap em{font-style:normal}
+#mx .mxDetail{background:#0e1420;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:10px}
+#mx .mxDetail summary{cursor:pointer;color:var(--c0);font-size:13px}
+.mxParts{display:grid;grid-template-columns:65px 1fr 1fr;gap:4px;align-items:center;margin:10px 0;font-size:12px}
+.mxParts i{background:#202b3c;color:#a9b8cc;border-radius:4px;text-align:center;font-style:normal;padding:5px 0}
+.mxParts i.written{background:#274779;color:#d6e9ff}
+#mxWait{font-size:13px;margin:7px 0;color:var(--c1)}
+#mx .mxDetail button{font-size:12px;padding:4px 9px}
+#mx .mxDetail input{width:50px;flex:1}
+#mx .mxDetail[open] summary{margin-bottom:7px}
+#mx .mxBody #mxNow p{margin:1px 0 0}
+#mx .mxMeta{margin-left:calc(var(--label) + 4px)}
+#mx .mxWaitText{color:var(--c1)}
+@media(max-width:650px){#mx .mxMeta{margin-left:0}#mx .mxDetail{padding:8px}#mx .mxBody #mxNow p{line-height:1.5}}
 </style>
 <header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#64ecc6" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2 30 10 16 18 2 10Z" fill="#64ecc62a"/><path d="M2 17 16 25 30 17M2 24 16 32 30 24"/></svg><strong>通信实验室</strong><small>LLM COMM LAB</small><select class="end" id="mobile" aria-label="选择算子"></select><button class="end" onclick="$('#help').showModal()">读图指南</button></header>
-<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a><a href="#pipeline">⇥　PP 流水线</a></nav><main><section id="pipeline" hidden>
+<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a><a href="#megamoe">▥　MegaMoE 分块</a><a href="#pipeline">⇥　PP 流水线</a></nav><main><section id="mx" hidden>
+<div class="row wraprow"><h1>MegaMoE <span>分块计算与 ReduceScatter</span></h1><a class="end" href="#expert">回看专家路由 ↗</a></div>
+<p class="mxIntro">FC2 每行输出 2560 个数。沿特征维切成 10 块，先算好的列可以先归并、先发送。最后，每张卡只保留自己负责的 token 行。</p>
+<article>
+<div class="row wraprow mxTop"><h2>FC2 算完一块，就能发吗？</h2><div class="switch row end"><button id="mxPipe">分块重叠</button><button id="mxSerial">串行对照</button></div></div>
+<div class="mxBody">
+<div class="row wraprow mxMeta"><span>B = 256 列分块　·　W = 通信轮次　·　点击追踪</span><span class="end">亮色执行中　暗色已完成</span></div>
+<div id="mxMap"></div>
+<div class="row wraprow mxMeta"><span>列 0</span><span class="end">沿隐藏维 H 切分 → 2559</span></div>
+<div id="mxNow" aria-live="polite"></div>
+</div>
+<div class="player row wraprow">
+<button id="mxReset" title="回到起点" aria-label="回到起点">↺</button>
+<button id="mxPrev" aria-label="上一步">◀</button><button id="mxPlay">▶ 播放</button><button id="mxNext" aria-label="下一步">▶</button>
+<input type="range" min="0" id="mxSeek" aria-label="逻辑步骤"><span id="mxCount"></span>
+<select id="mxSpeed" aria-label="播放速度"><option value="2000">0.5×</option><option value="1000" selected>1×</option><option value="500">2×</option></select>
+</div>
+</article>
+<div class="mxPair">
+<article class="mxBody">
+<div class="row wraprow"><h2>把一块放大看</h2><button class="end" id="mxFollow">跟随播放</button></div>
+<div id="mxZoom"></div>
+<details class="mxDetail" open>
+<summary>拆开 FC2 的一步 · 看 6 次写入</summary>
+<p>独立演示：假设有 3 个专家计算块，每块处理一组 token。拖动进度，看少一次写入会怎样。</p>
+<div class="mxParts" id="mxParts"></div>
+<div class="row"><button id="mxClear">清零</button><input id="mxWrites" type="range" min="0" max="6" value="5" aria-label="FC2 子块已写入数"><button id="mxWrite">写入下一片</button></div>
+<div id="mxWait" aria-live="polite"></div>
+</details>
+
+</article>
+<article class="mxBody">
+<div class="row wraprow"><h2>这一列回到哪张卡？</h2><select class="end" id="mxToken" aria-label="追踪 token"><option>Token 2</option><option selected>Token 18</option><option>Token 34</option><option>Token 50</option></select></div>
+<div id="mxReturn"></div>
+</article>
+</div>
+<article class="mxBody mxBottom">
+<div class="row wraprow"><h2>切换视角 · 按时间看重叠</h2><small class="end">横轴为逻辑步骤，点击跳转</small></div>
+<div id="mxTime"></div>
+<p>每个色格表示一项任务。串行对照中，每道工序等上一道全部做完才开始。分块模式下，只等本轮需要的列。每项任务简化为一步，空白表示等待。图中步数不能换算成实测加速比。</p>
+</article>
+<footer>以四卡 EP 的一种实现为例。每卡有 16 个原始 token，便于追踪行号。图中省略量化误差、实际线程调度和缓冲区轮换。<a href="#rs">ReduceScatter 基础 ↗</a><a href="#allreduce">AllReduce 对比 ↗</a></footer>
+</section>
+<section id="pipeline" hidden>
 <div class="row wraprow"><h1>PP 流水线并行 <span>从模型分段到跨卡收发</span></h1><a class="end" href="#pp">基础 Send / Recv ↗</a></div>
 <p style="margin:8px 0 16px">把 8 层模型分成几段，每段持有自己的权重和 KV Cache。段内连续算，跨段才交接。先跟踪微批 A，再把一次交接拆开看。</p>
 <div class="row wraprow" id="pTabs"><button>① 微批怎么跑</button><button>② 一次收发的协议</button><button>③ PP × TP 优化</button></div>
@@ -214,7 +318,7 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 <footer>延伸阅读　<a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/p2p.html">NCCL 点对点通信 ↗</a><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html#nccl-proto">NCCL 协议 ↗</a><a href="https://github.com/sgl-project/sglang">SGLang ↗</a><a href="https://github.com/vllm-project/vllm">vLLM ↗</a><a href="#ag">AllGather ↗</a></footer>
 </section>
 <section id="experts" hidden>
-<div class="row wraprow"><h1>EP 专家并行 <span>一个 token 的往返</span></h1><a href="#ep" class="end">基础拓扑 ↗</a></div>
+<div class="row wraprow"><h1>EP 专家并行 <span>一个 token 的往返</span></h1><a class="end" href="#megamoe">MegaMoE 分块归并 ↗</a><a href="#ep">基础拓扑 ↗</a></div>
 <p class="epIntro">把 8 个专家的权重分到 4 张 GPU，每卡常驻两个专家。路由器为每个 token 选专家。跨卡搬运的是隐藏向量和结果，专家权重留在原地。</p>
 <article class="pad">
 <div class="row wraprow epForm">
@@ -250,7 +354,7 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 <footer>源码与延伸阅读　<a href="https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/">vLLM EP ↗</a><a href="https://docs.sglang.io/docs/advanced_features/expert_parallelism">SGLang EP ↗</a><a href="https://github.com/deepseek-ai/DeepEP">DeepEP ↗</a><a href="#aa">AllToAll ↗</a></footer>
 </section>
 <section id="shots" hidden>
-<div class="row wraprow"><h1>AllReduce <span>三种实现，同一个和</span></h1><a class="end" href="#ar">基础演示 ↗</a></div>
+<div class="row wraprow"><h1>AllReduce <span>三种实现，同一个和</span></h1><a class="end" href="#megamoe">MegaMoE 分块归并 ↗</a><a href="#ar">基础演示 ↗</a></div>
 <p style="margin:6px 0 16px">每张 GPU 都有一份形状相同的部分和。每步播放一个阶段或一轮。OneShot 在第 1 步完成，TwoShot 在第 2 步完成，Ring 继续到最后一轮。播放时长不代表实际耗时。</p>
 <article class="pad">
 <div class="row wraprow sInputs">
@@ -419,6 +523,7 @@ $('#mobile').add(new Option(o[0],k))})
 $('#mobile').add(new Option('Token × Head','attention'))
 $('#mobile').add(new Option('AllReduce 对比','allreduce'))
 $('#mobile').add(new Option('EP 专家并行','expert'))
+$('#mobile').add(new Option('MegaMoE 分块','megamoe'))
 $('#mobile').add(new Option('PP 流水线','pipeline'))
 $('#mobile').onchange=e=>location.hash=e.target.value
 const choose=(v)=>{mode=v;init();$('.stage').scrollIntoView({block:'start'})}
@@ -1049,13 +1154,187 @@ const ppLab=(()=>{
  return {setup,pause,plan}
 })()
 
+const megaLab=(()=>{
+  // 图中列号从 0 开始，块和轮次从 1 开始。每组为一次发布涉及的块（内部下标）。
+  const waves=[[0],[1,2],[3],[4],[5],[6,7],[8],[9]]
+  const names=['FC2','本地求和','跨卡归并']
+  const hints=['每块 2 × 128 列','专家加权合并','ReduceScatter']
+  const bandText=bs=>bs.map(i=>'B'+(i+1)).join(' + ')
+  const range=bs=>bs[0]*256+'–'+((bs.at(-1)+1)*256-1)
+  const el=id=>$('#mx'+id)
+  let step=5, serial=false, pinned=null, timer=null, schedule, total
+  function plan(){
+    // 每条工序内部按顺序推进，发送依赖本轮所有块的本地和。
+    const fc=list(10,b=>b+1)
+    const sum=fc.map(t=>t+(serial?10:1))
+    let last=serial?sum.at(-1):0
+    const comm=waves.map(bs=>last=Math.max(last,...bs.map(b=>sum[b]))+1)
+    schedule=[fc,sum,comm]
+    total=last
+    el('Seek').max=total
+  }
+  const state=t=>step>t||step===total?'mxDone':step===t?'mxLive':''
+  function render(){
+    const [fc,sum,comm]=schedule
+    const w=comm.findIndex(t=>t>=step)
+    const picked=pinned??waves[w][0]
+    const wi=waves.findIndex(bs=>bs.includes(picked)), group=waves[wi]
+    const map=el('Map')
+    if(!map.children.length){
+      schedule.forEach((times,l)=>{
+        map.insertAdjacentHTML('beforeend','<div class="mxLab" style="--ink:var(--c'+l+')">'+names[l]+'<small>'+hints[l]+'</small></div>')
+        times.forEach((_,i)=>{
+          const bs=l===2?waves[i]:[i]
+          const btn=document.createElement('button')
+          btn.style.cssText='--ink:var(--c'+l+');grid-column:span '+bs.length
+          btn.onclick=()=>{pause();pinned=bs[0];render()}
+          btn.dataset.l=l;btn.dataset.i=i
+          map.append(btn)
+        })
+      })
+    }
+    for(const btn of map.querySelectorAll('button')){
+      const l=+btn.dataset.l,i=+btn.dataset.i,t=schedule[l][i]
+      const bs=l===2?waves[i]:[i],selected=bs.includes(picked)
+      const title=l===2?'W'+(i+1):bandText(bs)
+      const done=t<step||step===total,live=t===step&&!done
+      btn.className='mxUnit '+state(t)+(selected?' mxPick':'')
+      btn.setAttribute('aria-pressed',selected)
+      btn.title=names[l]+' · '+title+' · 列 '+range(bs)+' · 第 '+t+' 步'+(live?'执行中':done?'已完成':'等待')
+      btn.setAttribute('aria-label',btn.title)
+      const sub=l===0?'<div class="mxTicks"><i></i><i></i></div>':'<small>'+(l===2?bandText(bs):live?'累加中':done?'已就绪':'等 FC2')+'</small>'
+      btn.innerHTML='<span>'+title+(done?'<em> ✓</em>':'')+'</span>'+sub
+    }
+    const active=schedule.map(ts=>ts.indexOf(step))
+    const jobs=active.map((i,l)=>{
+      if(i<0)return ''
+      const task=l===0?'FC2 算 B'+(i+1):l===1?'本地合并 B'+(i+1):'W'+(i+1)+' 归并 '+bandText(waves[i])
+      return '<span style="color:var(--c'+l+')">'+task+'</span>'
+    }).filter(Boolean)
+    const note=step===0?'从 B1 开始。观察哪一步可以发出第一个分块。':
+      step===total?'本步结束后，10 个块全部归位，每张卡拿到自己的 16 行。':
+      !serial&&active[2]<0&&waves[w].length===2&&step===sum[waves[w][1]]?'W'+(w+1)+' 要一起发送 '+bandText(waves[w])+'，后一块还在求和。':
+      serial?'各阶段依次完成，下一阶段统一启动。':
+      jobs.length>1?'不同线程块同时处理不同列。':'先等当前块需要的输入就绪。'
+    el('Now').innerHTML='<b>第 '+step+' 步</b><div>'+jobs.join('　·　')+'<p>'+note+'</p></div>'
+    el('Count').textContent=step+' / '+total
+    el('Seek').value=step
+    el('Prev').disabled=step===0;el('Next').disabled=step===total
+    el('Play').textContent=timer?'Ⅱ 暂停':step===total?'↻ 重播':'▶ 播放'
+    for(const [id,on] of [['Pipe',!serial],['Serial',serial],['Follow',pinned===null]]){
+      el(id).classList.toggle('sel',on);el(id).setAttribute('aria-pressed',on)
+    }
+    detail(picked,wi)
+    drawTime()
+  }
+  function track(items,ink){
+    return '<div class="mxTrack" style="--ink:var(--c'+ink+')">'+items.map(([label,value,hot])=>
+      '<span class="'+(hot?'hot':'')+'">'+label+'<b>'+value+'</b></span>').join('')+'</div>'
+  }
+  function detail(b,w){
+    const [fc,sum,comm]=schedule,bs=waves[w],start=b*256
+    const ready=step>sum[b],sent=step>=comm[w]
+    const wait=bs.filter(i=>step<=sum[i])
+    const why=sent?(step===comm[w]&&step!==total?'本轮正在收发。':'本轮已经完成。'):wait.length?'还要等 '+bandText(wait)+' 完成本地求和。':'本地结果已就绪，等待轮到 W'+(w+1)+'。'
+    el('Zoom').innerHTML='<div class="mxRange">B'+(b+1)+'　·　第 '+start+'–'+(start+255)+' 列</div>'+
+      track([[ '前 128 列',start+'–'+(start+127),step>=fc[b] ],['后 128 列',(start+128)+'–'+(start+255),step>=fc[b]]],0)+
+      '<p>每个专家计算块要写完左右两半。若本卡有 N 个计算块，需要等齐 2 × N 次写入，才能把同一 token 的专家输出加权相加。</p>'+
+      '<div class="mxFormula">FC2 第 '+fc[b]+' 步　→　求和第 '+sum[b]+' 步　→　W'+(w+1)+' 第 '+comm[w]+' 步</div>'+
+      '<p>W'+(w+1)+' 发送 '+bandText(bs)+'（'+bs.length*256+' 列）。'+why+'</p>'+
+      '<p>W2 合发 B2、B3，W6 合发 B7、B8，其余各发一块。因此 10 块共用 8 轮。</p>'
+    const owner=el('Token').selectedIndex, token=owner*16+2
+    const vals=[1,10,100,1000].map(v=>v*(b+1))
+    const absent=(owner+1)%4
+    vals[absent]=0
+    const result=vals.reduce((a,x)=>a+x,0)
+    el('Return').innerHTML='<div class="mxRange">T'+token+' · 第 '+start+' 列　→　GPU '+owner+' 的第 2 行（从 0 起）</div>'+
+      track(vals.map((v,i)=>['GPU '+i,ready?v:'…',i===owner]),2)+
+      transfer(owner,absent,ready,sent)+
+      '<div class="mxFormula">'+(sent?vals.join(' + ')+' = '+result+(step===comm[w]&&step!==total?'（本轮结束时）':'（已写回）'):ready?'部分和已齐，等待 W'+(w+1):'等待 B'+(b+1)+' 本地求和')+'</div>'+
+      '<p>示例中 GPU '+absent+' 没有命中专家，仍发完成信号。GPU '+owner+' 等齐信号后，读取另外两份有效值，加上本卡的值。这一列只写回 GPU '+owner+'。</p>'
+  }
+  function transfer(dst,skip,ready,sent){
+    const x=i=>40+i*80
+    const paths=list(4,i=>{
+      const color=i===skip?'#8996ae':i===dst?'#ffc17d':'#83b3ff'
+      const label=i===skip?'仅信号':i===dst?'本地':'传输'
+      const path='M'+x(i)+' 23 V38 Q'+x(i)+' 49 '+(x(i)+160)/2+' 60 L160 80'
+      return '<text x="'+x(i)+'" y="15" fill="'+color+'">'+label+'</text>'+
+        '<path d="'+path+'" stroke="'+color+'" stroke-width="1.7" fill="none" opacity="'+(sent?1:.32)+'" '+(i===skip?'stroke-dasharray="3 4"':'')+'/>'+
+        (sent||ready?'<circle '+(sent&&step!==total&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'':'cx="'+x(i)+'" cy="23"')+' r="3.2" fill="'+color+'">'+
+          (sent&&step!==total&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'<animateMotion path="'+path+'" dur="1s" repeatCount="indefinite"/>':'')+'</circle>':'')
+    }).join('')
+    return '<svg viewBox="0 0 320 119" width="100%" style="max-height:164px" text-anchor="middle" font-size="11" role="img" aria-label="本地保留，GPU '+skip+' 仅发完成信号，其余两卡发送给 GPU '+dst+'">'+paths+'<rect x="82" y="79" width="156" height="32" rx="7" fill="#13332f" stroke="#327765"/><text x="160" y="99" fill="#76f5d1" font-size="12">GPU '+dst+' · '+(sent?'按列相加':ready?'等待本轮传输':'等待本地求和')+'</text></svg>'
+  }
+  function writes(){
+    const n=+el('Writes').value
+    const rows=['计算块 1','计算块 2','计算块 3']
+    const part=(i,side)=>'<i class="'+(i<n?'written':'')+'">'+side+' 128 列 '+(i<n?'✓':'…')+'</i>'
+    el('Parts').innerHTML=rows.map((name,i)=>'<span>'+name+'</span>'+part(i,'左')+part(i+3,'右')).join('')
+    el('Write').disabled=n===6;el('Clear').disabled=n===0
+    el('Wait').textContent=n===6?'6 / 6　全部写完，可以开始本地加权求和。':n+' / 6　还差 '+(6-n)+' 片，本地求和继续等待。'
+  }
+  el('Writes').oninput=writes
+  el('Write').onclick=()=>{el('Writes').stepUp();writes()}
+  el('Clear').onclick=()=>{el('Writes').value=0;writes()}
+  writes()
+  function drawTime(){
+    const box=el('Time')
+    box.style.gridTemplateColumns='var(--label) repeat('+total+',minmax(0,1fr))'
+    if(box.dataset.size!=total){
+      box.dataset.size=total;box.replaceChildren()
+      schedule.forEach((ts,l)=>{
+        box.insertAdjacentHTML('beforeend','<div class="mxLab" style="--ink:var(--c'+l+')">'+names[l]+'</div>')
+        for(let t=1;t<=total;t++){
+          const i=ts.indexOf(t),btn=document.createElement('button')
+          btn.textContent=i<0?'':(l===2?'W':'B')+(i+1)
+          btn.className=i<0?'':'filled';btn.style.setProperty('--ink','var(--c'+l+')')
+          btn.title='第 '+t+' 步 · '+names[l]+' '+(btn.textContent||'等待')
+          btn.setAttribute('aria-label',btn.title)
+          btn.onclick=()=>jump(t);btn.dataset.t=t;box.append(btn)
+        }
+      })
+    }
+    for(const btn of box.querySelectorAll('button'))btn.classList.toggle('current',+btn.dataset.t===step)
+  }
+  function pause(){clearInterval(timer);timer=null;el('Play').textContent=step===total?'↻ 重播':'▶ 播放'}
+  function jump(t){pause();step=Math.max(0,Math.min(t,total));render()}
+  function play(){
+    if(timer){pause();return}
+    if(step===total)step=0
+    timer=setInterval(()=>{step++;if(step===total)pause();render()},+el('Speed').value)
+    render()
+  }
+  function mode(value){
+    if(serial===value)return
+    const stage=schedule[2].includes(step)?2:schedule[1].includes(step)?1:0
+    const index=schedule[stage].indexOf(step)
+    serial=value;plan();jump(step===0?0:schedule[stage][index])
+  }
+  el('Serial').onclick=()=>mode(true);el('Pipe').onclick=()=>mode(false)
+  el('Seek').oninput=e=>jump(+e.target.value)
+  el('Prev').onclick=()=>jump(step-1);el('Next').onclick=()=>jump(step+1)
+  el('Reset').onclick=()=>{pinned=null;jump(0)}
+  el('Play').onclick=play;el('Speed').onchange=()=>{if(timer){pause();play()}}
+  el('Follow').onclick=()=>{pinned=null;render()};el('Token').onchange=render
+  plan()
+  return {pause,render}
+})()
 function load(){
+megaLab.pause()
 const lab=location.hash==='#attention'
 ppLab.pause();expertLab.pause();attention.pause();shots.pause();stop()
 const showShots=location.hash==='#allreduce'
 $('#shots').hidden=!showShots;$('#att').hidden=!lab;$('#general').hidden=lab||showShots||location.hash==='#expert'
 $('#experts').hidden=location.hash!=='#expert'
 $('#pipeline').hidden=location.hash!=='#pipeline'
+$('#mx').hidden=location.hash!=='#megamoe'
+if(!$('#mx').hidden){
+ $('#general').hidden=true
+ $('#mobile').value='megamoe'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#megamoe'))
+ megaLab.render();window.scrollTo(0,0);return
+}
 if(!$('#pipeline').hidden){
  $('#general').hidden=true
  $('#mobile').value='pipeline'
@@ -1236,7 +1515,7 @@ function tick(now){if(running){progress+=Math.min(80,now-last)*parseFloat($('#sp
 if(progress>=1){progress=0;t++;if(t===steps.length)stop();render()}else move(Math.min(1,progress*1.16))}if(running)raf=requestAnimationFrame(tick)}
 $('#play').onclick=toggle;$('#reset').onclick=()=>jump(0);$('#prev').onclick=()=>jump(t-1);$('#next').onclick=()=>jump(t+1);$('#seek').oninput=e=>jump(+e.target.value)
 $('#target').onclick=()=>{stop();goal=!goal;render()}
-onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#pipeline').hidden){if(e.key==='ArrowRight')$('#pNext').click();if(e.key==='ArrowLeft')$('#pPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#pPlay').click()}return}if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
+onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#mx').hidden){if(e.key==='ArrowRight')$('#mxNext').click();if(e.key==='ArrowLeft')$('#mxPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#mxPlay').click()}return}if(!$('#pipeline').hidden){if(e.key==='ArrowRight')$('#pNext').click();if(e.key==='ArrowLeft')$('#pPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#pPlay').click()}return}if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
 function timeline(){
 let b=+$('#chunks').value,m=+$('#ms').value,c=12/b,d=m/b+.2,finish=0,base=12+m+.2*b
 $('#val').textContent=m+' ms'
