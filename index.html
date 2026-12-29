@@ -297,25 +297,72 @@ details{margin-top:14px;color:var(--mut);overflow-wrap:anywhere}summary{cursor:p
 .fqMini>div{width:200px}.fqCtrl{gap:5px}.fqCtrl input{order:5;flex-basis:100%}.fqCtrl b{margin-left:auto}
 .fqBandTitle{gap:1px}.fqLegend{gap:6px}.fqCard strong{font-size:19px}
 #fqLab h1 span{display:block;margin:0}.fqFlow{gap:6px}.fqStrip{gap:2px}}
+#fqOverview{--fi:#89b6ff;--qa:var(--mint)}
+.fqRoute{display:grid;grid-template-columns:1.55fr 1fr;align-items:start}
+#fqRoutes{padding:14px 18px 18px;min-width:0}
+.fqPair,#fqOverview .fqNode{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.fqPair{text-align:center;margin:0 0 12px;font-size:17px}
+.fqPair small{display:block;font-weight:400;font-size:12px}
+.fqPair b:first-child,.fqNote.fi b{color:var(--fi)}
+.fqPair b:last-child,.fqNote.qa b{color:var(--qa)}
+#fqNodes{display:grid;gap:13px;margin:0 0 13px}
+#fqOverview .fqNode{position:relative;width:100%;padding:0;border:none;background:none;align-items:stretch;line-height:1.4}
+.fqNode span{display:grid;align-content:center;min-height:40px;border:1px solid #334053;background:#19202c;border-radius:7px;padding:6px 4px;font-weight:550;color:#c6d1e1;font-size:13px;--ink:var(--fi)}
+.fqNode span:last-child{--ink:var(--qa)}
+.fqNode span:after{position:absolute;top:100%;justify-self:center;content:"↓";font:12px/13px system-ui;color:#77869e}
+.fqNode:last-child span:after{display:none}
+.fqNode i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #354157;color:#96a2b6;width:23px;height:23px;line-height:21px;border-radius:50%;font-size:12px;font-style:normal;background:#101620}
+.fqNode[aria-pressed=true] i{background:#ffce89;color:#21170a;font-weight:bold}
+.fqNode:hover span,.fqNode[aria-pressed=true] span{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 14%,#121722);color:var(--ink)}
+.fqNode[aria-pressed=true] span{box-shadow:inset 3px 0 var(--ink)}
+#fqCore{display:grid;gap:13px;position:relative}
+#fqCore:before{content:"";position:absolute;inset:-6px -7px;border:1px dashed #657688;border-radius:10px;pointer-events:none}
+#fqCore .fqNode:last-child span:after{display:block}
+#fqExplain{align-self:stretch;background:#0e141f;border-left:1px solid var(--line);padding:18px;min-width:0}
+#fqExplain .fqCtrl{justify-content:space-between;margin:0 0 12px;gap:5px}
+#fqNumber{color:var(--gold);font:600 13px ui-monospace,monospace}
+#fqGo{color:#0d1c1d;background:var(--mint);font-weight:600}
+#fqContent h3{font-size:18px;line-height:1.5}
+#fqContent p{font-size:14px;line-height:1.7}
+#fqContent .fqNote{padding:9px 0;border-top:1px solid var(--line);color:#c6d2e3;font-size:13px}
+.fqNote b{display:block;margin-bottom:3px}
+#fqContent pre{margin:10px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;padding:11px;background:#192331;color:#d7e4ff;font:12px/1.7 ui-monospace,monospace}
+#fqContent button{background:none;border:0;padding:4px 0;font-size:13px;color:var(--mint)}
+#fqOverview button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:1100px){.fqRoute{grid-template-columns:1.22fr 1fr}.fqNode span{font-size:12px}.fqPair small{font-size:11px}#fqExplain{padding:13px}}
+@media(max-width:920px){.fqRoute{display:block}#fqExplain{border-left:0;border-top:1px solid var(--line)}#fqRoutes{padding:12px 14px}.fqPair{font-size:15px}.fqNode span{min-height:34px}#fqOverview .fqHead .row{gap:5px}}
 </style>
 <header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#64ecc6" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2 30 10 16 18 2 10Z" fill="#64ecc62a"/><path d="M2 17 16 25 30 17M2 24 16 32 30 24"/></svg><strong>通信实验室</strong><small>LLM COMM LAB</small><select class="end" id="mobile" aria-label="选择算子"></select><button class="end" onclick="$('#help').showModal()">读图指南</button></header>
-<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a><a href="#megamoe">▥　MegaMoE 分块</a><a href="#flashqla">▧　FlashQLA 分块</a><a href="#pipeline">⇥　PP 流水线</a></nav><main><section id="fqLab" hidden>
-<h1>FlashQLA <span>GDN Prefill 的分块与流水线</span></h1>
-<p class="fqIntro">先看同一段输入，切成更小的块后，哪些计算省了，哪些要多做？跟着一个 Value Head，看状态矩阵 S 如何从第一块传到最后一块。</p>
-<div class="fqFlow"><span>输入投影</span><i>→</i><span>卷积 · Q/K 归一化</span><i>→</i><b>GDN 核心计算</b><i>→</i><span>归一化 · 门控 · 量化</span><i>→</i><span>输出投影</span></div>
-<article>
-<div class="fqHead"><h2><em>01</em>同一段序列，两种切法</h2><label>输入长度 <select id="fqLen"><option>64</option><option selected>128</option><option>256</option></select> tokens</label></div>
+<div class="wrap"><nav><label>交互专题</label><a href="#attention">▦　Token × Head</a><a href="#allreduce">⇄　AllReduce 对比</a><a href="#expert">◈　EP 专家并行</a><a href="#megamoe">▥　MegaMoE 分块</a><a href="#flashqla">▧　FlashQLA 流程</a><a href="#pipeline">⇥　PP 流水线</a></nav><main><section id="fqLab" hidden>
+<h1>FlashQLA <span>GDN Prefill 从输入到输出</span></h1>
+<p class="fqIntro">GDN的每个V头都用一张状态矩阵S记住前文。读入新Token时，它一边更新S，一边生成输出。沿着两列从上往下看，点任意一行拆解这一步。</p>
+<article id="fqOverview">
+<div class="fqHead"><h2><em>01</em>同一层GDN，两条执行流程</h2><div class="row"><button id="fqBegin">从头看</button><button id="fqAuto">▶ 自动讲解</button></div></div>
+<div class="fqRoute">
+<div id="fqRoutes">
+<div class="fqPair"><b>FlashInfer<small>SM120 · 原有定制路径</small></b><b>FlashQLA<small>SM120 · 新路径</small></b></div>
+<div id="fqNodes"></div>
+<small>箭头表示数据依赖。虚线框内的三个步骤在同一个GDN核心Kernel中完成。读写State的位置随实现而变。</small>
+</div>
+<div id="fqExplain">
+<div class="fqCtrl"><button id="fqBack" aria-label="流程上一步">←</button><span id="fqNumber"></span><button id="fqGo">下一步 →</button></div>
+<div id="fqContent" aria-live="polite"></div>
+</div>
+</div>
+</article>
+<article id="fqCompare">
+<div class="fqHead"><h2><em>02</em>同一段序列，两种切法</h2><label>输入长度 <select id="fqLen"><option>64</option><option selected>128</option><option>256</option></select> tokens</label></div>
 <div class="fqPad">
 <div id="fqBands"></div>
 <div class="fqPick"><span>追踪 <b id="fqToken"></b></span><input id="fqRange" type="range" min="0" max="127" value="47" aria-label="追踪一个 Token"><small>拖动滑块或点击分块</small></div>
 <div id="fqCards"></div>
 <div class="fqLegend"><span>▨　同块里可见的历史</span><span>□　被因果掩码挡住</span><span style="color:#ffc17d">━　当前 Token</span></div>
 <div id="fqCost"></div><button id="fqTrace" style="margin:10px 0 14px;color:var(--mint)">跟踪所选 Token 的状态更新 ↓</button>
-<small>这里比较 FlashInfer CuTe DSL 的 64 行实现和 FlashQLA SM120 的 32 行实现，短序列仅作缩小演示。统计的是完整 KKᵀ 或 QKᵀ 方阵的元素数量，实际指令数还受三角掩码和实现影响。</small>
+<small>这里比较 FlashInfer CuTe DSL的64行实现和FlashQLA SM120的32行实现，短序列仅作缩小演示。统计的是完整 KKᵀ 或 QKᵀ 方阵的元素数量，实际指令数还受三角掩码和实现影响。</small>
 </div>
 </article>
 <article id="fqTime">
-<div class="fqHead"><h2><em>02</em>FlashQLA 怎样同时处理两个块？</h2><div class="row"><button id="fqPipe">流水线</button><button id="fqSeq">串行示意</button></div></div>
+<div class="fqHead"><h2><em>03</em>FlashQLA 怎样同时处理两个块？</h2><div class="row"><button id="fqPipe">流水线</button><button id="fqSeq">串行示意</button></div></div>
 <div class="fqPad">
 <p>每块 32 个 Token。准备线程先算块内关系，状态线程拿到上一块的 S 才能更新状态。点任一格查看该步。</p>
 <div id="fqGantt"></div>
@@ -338,12 +385,12 @@ for i in range(n):
     ready[i].wait()
     O[i], S = advance(S, V[i], coeff[i])
 store_state(slot, S)</pre>
-<p>图中的 S 是 128 × 128 的 FP32 矩阵。每个状态线程组只维护其中 16 行。跨块传递的是寄存器里的当前值，图中 S₁、S₂ 等是它先后经历的状态。</p>
+<p>图中的 S 是 128 × 128 的 FP32 矩阵。每个负责状态更新的Warp维护其中16行。跨块传递的是寄存器里的当前值，图中 S₁、S₂ 等是它先后经历的状态。</p>
 </details>
 </div>
 </article>
-<article>
-<div class="fqHead"><h2><em>03</em>哪些 State 需要写回显存？</h2><label>缓存到第 <select id="fqKeep"><option>64</option><option>256</option><option selected>768</option><option>960</option></select> 个 Token</label></div>
+<article id="fqSnap">
+<div class="fqHead"><h2><em>04</em>哪些 State 需要写回显存？</h2><label>缓存到第 <select id="fqKeep"><option>64</option><option>256</option><option selected>768</option><option>960</option></select> 个 Token</label></div>
 <div class="fqPad">
 <p>独立例子 · 1024 个 Token，每 64 个 Token 有一个快照边界。假设前缀缓存只要其中一份，最终状态始终保留。</p>
 <div id="fqSnapshots"></div>
@@ -652,7 +699,7 @@ $('#mobile').add(new Option('Token × Head','attention'))
 $('#mobile').add(new Option('AllReduce 对比','allreduce'))
 $('#mobile').add(new Option('EP 专家并行','expert'))
 $('#mobile').add(new Option('MegaMoE 分块','megamoe'))
-$('#mobile').add(new Option('FlashQLA 分块','flashqla'))
+$('#mobile').add(new Option('FlashQLA 流程','flashqla'))
 $('#mobile').add(new Option('PP 流水线','pipeline'))
 $('#mobile').onchange=e=>location.hash=e.target.value
 const choose=(v)=>{mode=v;init();$('.stage').scrollIntoView({block:'start'})}
@@ -1528,6 +1575,7 @@ const flashLab=(()=>{
  get('Next').onclick=()=>jump(tick+1)
  get('Reset').onclick=()=>jump(0)
  get('Play').onclick=()=>{
+   fqWalk.pause()
    if(timer)return pause()
    if(tick===steps())jump(0)
    get('Play').textContent='Ⅱ 暂停'
@@ -1536,8 +1584,83 @@ const flashLab=(()=>{
  get('Keep').onchange=snapshot
  return {pause,render(){compare();draw();snapshot()}}
 })()
+const fqWalk=(()=>{
+ const el=id=>document.getElementById('fq'+id)
+ const steps=[
+  ['投影出 Q、K、V 和门控','投影出 Q、K、V 和门控','一行输入，分出几种用途',
+   '把T个Token送进这一层。Q决定读什么，K决定在哪里写，V是要写入的内容。另有三路信号，分别控制遗忘、写入和最终输出。',
+   'X      [T, 2560]\nQ, K   [T, 16, 128]\nV, z   [T, 48, 128]\na, b   [T, 48]',
+   '本例中每个Token有16个Q/K头和48个V头。每3个V头共用一组Q、K。',
+   '沿用相同的输入投影。后面追踪其中一个V头，它有一张128 × 128的状态矩阵S。'],
+  ['短卷积 · 归一化 · 门控','短卷积 · 归一化 · 门控','先让输入带上附近的上下文',
+   '因果卷积把当前Token和前面几个Token的信息混合。Q、K再做L2归一化。与此同时，a、b变成控制旧信息保留量和新信息写入量的门。',
+   'Q, K, V = causal_conv(Q, K, V)\nQ, K = l2norm(Q), l2norm(K)\ng, β = gates(a, b)',
+   '原有融合路径在卷积阶段完成Q/K归一化。框架再计算α = exp(g)，传给核心算子。',
+   '复用卷积阶段已归一化的Q/K，直接把对数衰减g交给核心算子处理。'],
+  ['从状态池拷出 S₀','传入状态池和槽位号','找到这条请求上次的记忆',
+   '假设请求上次结束时把状态放在7号槽。这批Token必须从那里接着算。新请求则从初始化状态开始。',
+   'FlashInfer    pool[7] → S₀ → core\nFlashQLA      pool + 7 → core',
+   '旧接入先按请求编号收集状态，生成临时输入，并另分配最终状态缓冲区。',
+   '传入状态池和编号。核心Kernel启动后直接读取7号槽，省掉单独收集初始状态的拷贝。'],
+  ['64行分块求解','32行分块求解','先算同一块内的相互影响',
+   '把一段128个Token的输入缩小展示。KKᵀ描述各次写入怎样互相影响，QKᵀ描述每个位置能读到哪些写入。两者只依赖块内输入，可以提前准备。',
+   'FlashInfer    [  64  ][  64  ]\nFlashQLA      [32][32][32][32]',
+   '示例路径按64个Token分块。每块计算KKᵀ、QKᵀ，求解块内的三角依赖。',
+   '按32个Token分块，再把块内求解拆成两个16行的子问题。准备下一块时可以同时推进当前块的State。','Compare','看两种矩阵大小'],
+  ['修正 V · 推进 State','修正 V · 推进 State','旧记忆里已经有多少？',
+   '先按α保留旧记忆，再用K读出已有内容。V与读出结果的差值，就是还需要补写的部分。β控制补多少。下面用单个Token表示等价的更新规则。',
+   'S = α * S\nerror = V - S @ K\nS += β * outer(error, K)\n\n# 只看一个数，设 K=1，β=0.5\n# 衰减后读到 6，目标 V=10\n# 更新后为 6 + 0.5 × (10−6) = 8',
+   '同样保留跨块依赖。128个Token分两块，块边界上的状态在第64和第128个Token后更新。',
+   '状态线程把S分成若干个16行的片段，保存在寄存器中。前一块处理完，就接着算下一块。','Time','逐步播放线程分工'],
+  ['生成 O · 按间隔留快照','生成 O · 按需留快照','每个Token有输出，只有部分位置留快照',
+   '用每个位置自己的更新后状态读取输出O。实现中批量计算整块输出，无需把每个Token的完整状态写进显存。额外快照是为了下次复用前缀。',
+   'Oₜ = scale × Sₜ @ Qₜ\nO  [T, 48, 128]',
+   '启用固定间隔检查点时，保存完整间隔末尾的状态，再选出缓存需要的那一份。',
+   '命中按需跟踪路径时，每条请求只在指定边界额外存一份。无论是否需要快照，最终状态都会保留。','Snap','试着选择缓存位置'],
+  ['拷回最终 S · 处理 O','直接写回 S · 分段处理 O','两份结果，去向不同',
+   '最终状态S要留给下次推理，输出O要送去下一层。输出归一化后乘上第一步保留的门控，再为输出投影准备量化数据。',
+   'S_final → pool[7]\nH = rmsnorm(O) * sigmoid(z)\npacked = quantize(H)',
+   '核心Kernel把最终状态写入临时缓冲区，框架再拷回7号槽。输出处理在核心计算之后进行。',
+   '核心Kernel直接写回7号槽。符合条件的长批次还可每完成64行就通知后续Kernel开始处理。这个重叠步骤适用于12000～12288行的部分批次。'],
+  ['输出投影 → Y','输出投影 → Y','把48个头合回每个Token的一行',
+   '所有头的结果拼在一起，每个Token得到48 × 128 = 6144个数。输出投影把它们映射回2560维，交给后续网络。',
+   'H    [T, 48, 128]\n     ↓ reshape\n     [T, 6144]\n     ↓ out_proj\nY    [T, 2560]',
+   '这里对照的是原部署的FlashInfer定制路径。分块计算的核心本来就有融合。',
+   '两边的输入输出形状相同。FlashQLA改变块内求解、线程分工与状态读写，输出投影仍然独立执行。','Compare','接着比较64与32分块']
+ ]
+ let index=0,timer=null
+ const node=(s,i)=>`<button class="fqNode" data-id="${i}" aria-label="第${i+1}步，${s[2]}"><span>${s[0]}</span><i>${i+1}</i><span>${s[1]}</span></button>`
+ const rows=steps.map(node)
+ el('Nodes').innerHTML=rows.slice(0,3).join('')+'<div id="fqCore">'+rows.slice(3,6).join('')+'</div>'+rows.slice(6).join('')
+ function pause(){clearInterval(timer);timer=null;el('Auto').textContent='▶ 自动讲解'}
+ function render(){
+   const s=steps[index]
+   el('Nodes').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
+   el('Number').textContent='STEP '+(index+1)+' / '+steps.length
+   el('Back').disabled=!index
+   el('Go').textContent=index===steps.length-1?'重新看 ↺':'下一步 →'
+   el('Content').innerHTML=`<h3>${index+1}. ${s[2]}</h3><p>${s[3]}</p><pre>${s[4]}</pre><div class="fqNote fi"><b>FlashInfer</b>${s[5]}</div><div class="fqNote qa"><b>FlashQLA</b>${s[6]}</div>`+(s[7]?`<button data-link="${s[7]}">${s[8]} ↓</button>`:'')
+ }
+ function go(n){flashLab.pause();pause();index=Math.max(0,n)%steps.length;render()}
+ function reveal(){if(matchMedia('(max-width:920px)').matches)el('Explain').scrollIntoView({block:'nearest'})}
+ el('Nodes').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.id);reveal()}}
+ el('Content').onclick=e=>{const link=e.target.dataset.link;if(link){pause();el(link).scrollIntoView({block:'start'})}}
+ el('Back').onclick=()=>go(index-1)
+ el('Go').onclick=()=>go(index+1)
+ el('Begin').onclick=()=>go(0)
+ el('Auto').onclick=()=>{
+   if(timer)return pause()
+   flashLab.pause()
+   if(index===steps.length-1)go(0)
+   reveal()
+   el('Auto').textContent='Ⅱ 暂停'
+   timer=setInterval(()=>{index++;render();if(index===steps.length-1)pause()},8500)
+ }
+ render()
+ return {pause}
+})()
 function load(){
-flashLab.pause()
+fqWalk.pause();flashLab.pause()
 megaLab.pause()
 const lab=location.hash==='#attention'
 ppLab.pause();expertLab.pause();attention.pause();shots.pause();stop()
@@ -1739,7 +1862,7 @@ function tick(now){if(running){progress+=Math.min(80,now-last)*parseFloat($('#sp
 if(progress>=1){progress=0;t++;if(t===steps.length)stop();render()}else move(Math.min(1,progress*1.16))}if(running)raf=requestAnimationFrame(tick)}
 $('#play').onclick=toggle;$('#reset').onclick=()=>jump(0);$('#prev').onclick=()=>jump(t-1);$('#next').onclick=()=>jump(t+1);$('#seek').oninput=e=>jump(+e.target.value)
 $('#target').onclick=()=>{stop();goal=!goal;render()}
-onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#fqLab').hidden){if(e.key==='ArrowRight')$('#fqNext').click();if(e.key==='ArrowLeft')$('#fqPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#fqPlay').click()}return}if(!$('#mx').hidden){if(e.key==='ArrowRight')$('#mxNext').click();if(e.key==='ArrowLeft')$('#mxPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#mxPlay').click()}return}if(!$('#pipeline').hidden){if(e.key==='ArrowRight')$('#pNext').click();if(e.key==='ArrowLeft')$('#pPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#pPlay').click()}return}if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
+onkeydown=e=>{if($('dialog[open]')||['INPUT','SELECT'].includes(e.target.tagName))return;if(!$('#fqLab').hidden){if($('#fqOverview').getBoundingClientRect().bottom>innerHeight*.4){if(e.key==='ArrowRight')$('#fqGo').click();if(e.key==='ArrowLeft')$('#fqBack').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#fqAuto').click()}return}if(e.key==='ArrowRight')$('#fqNext').click();if(e.key==='ArrowLeft')$('#fqPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#fqPlay').click()}return}if(!$('#mx').hidden){if(e.key==='ArrowRight')$('#mxNext').click();if(e.key==='ArrowLeft')$('#mxPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#mxPlay').click()}return}if(!$('#pipeline').hidden){if(e.key==='ArrowRight')$('#pNext').click();if(e.key==='ArrowLeft')$('#pPrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#pPlay').click()}return}if(!$('#experts').hidden){if(e.key==='ArrowRight')$('#eNext').click();if(e.key==='ArrowLeft')$('#ePrev').click();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#ePlay').click()}return}if(e.target.tagName==='BUTTON'&&($('#shots').hidden||e.key===' '))return;if(!$('#shots').hidden){if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click();if(e.key===' '){e.preventDefault();$('#sPlay').click()}return}if(!$('#att').hidden){if(e.key==='ArrowRight')$('#aNext').click();if(e.key==='ArrowLeft')$('#aPrev').click();if(e.key===' '){e.preventDefault();attention.play()}return}if(e.key==='ArrowRight')jump(t+1);if(e.key==='ArrowLeft')jump(t-1);if(e.key===' '){e.preventDefault();toggle()}}
 function timeline(){
 let b=+$('#chunks').value,m=+$('#ms').value,c=12/b,d=m/b+.2,finish=0,base=12+m+.2*b
 $('#val').textContent=m+' ms'
